@@ -6,7 +6,7 @@ Vi vill skapa ett digitalt system som hjälper människor att ta hand om sina kr
 ## Sensorer och datakällor
 - Jordfuktsensor - sticks ner i jorden och mäter hur blöt jorden är, i procent.
 - Temperatursensor - mäter temperaturen i luften runt växten.
-- - Tid/klocka - registrerar när mätningarna görs så att förändringar kan följas över tid.
+- Tid/klocka - registrerar när mätningarna görs så att förändringar kan följas över tid.
 
 ## Hur det fungerar
 Sensorerna i och vid krukan skickar data till mobilen. Den skickar datan via internet till en app. I appen finns diagram som visualiserar datan.
