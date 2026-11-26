@@ -54,7 +54,7 @@ Genom att följa mätvärdena och diagrammen kan man lära sig mer om växten ma
 - Hur temperatur påverkar jordfuktigheten.
 - Vilka nivåer av jordfuktighet som fungerar bäst för växten.
 
-Om man har flera olika växter kan man jämföra deras mätvärden och upptäcka att de har olika behov. Systemet hjälper användaren att förstå sina växter bättre genom att visa information och förändringar över tid. Systemet gör inget själv, det visar bara värdena. Man lär sig själv vad växten behöver.
+Om man har flera olika växter kan man jämföra deras mätvärden och upptäcka att de har olika behov. Systemet hjälper användaren att förstå sina växter bättre genom att visa information och förändringar över tid. Systemet gör inget själv, det visar bara värdena. Man lär sig själv vad växten behöver och kan till slut tillgodose växtens behov innan det uppstår.
 
 ## Gruppen
 
