@@ -5,8 +5,8 @@ Vi vill skapa ett digitalt system som hjälper människor att ta hand om sina kr
 
 ## Sensorer och datakällor
 - Jordfuktsensor - sticks ner i jorden och mäter hur blöt jorden är, i procent.
+   - 5 Jordfuktighetsmoduler - 99 kr
 - Temperatursensor - mäter temperaturen i luften runt växten.
-   - 5 Jordfuktighetsmodul - 99 kr
 - Tid/klocka - registrerar när mätningarna görs så att förändringar kan följas över tid.
 
 ## Hur det fungerar
