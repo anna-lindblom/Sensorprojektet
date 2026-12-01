@@ -45,7 +45,12 @@ Dag 7: nu är det dags att vattna.
 
 ### Testa själv
 
-Filen ligger i `dashboard/index.html`. Öppna mappen i VS Code och välj **Open with Live Server**. Dra i reglaget längst ner för att se dag 0 till dag 7.
+Dashboarden består av två filer:
+
+- `dashboard/index.html`: innehållet och koden som ritar blomman och diagrammet.
+- `dashboard/css/style.css`: utseendet, alltså färger, storlekar och avstånd.
+
+ Öppna mappen i VS Code och välj **Open with Live Server**. Dra i reglaget längst ner för att se dag 0 till dag 7.
 
 ### Nästa steg
 

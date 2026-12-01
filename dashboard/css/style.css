@@ -1,0 +1,73 @@
+/* Stil för Växtkollen-dashboarden */
+
+body {
+  margin: 0;
+  padding: 2rem;
+  background: #f1efe8;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #2c2c2a;
+}
+.ram {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.kort {
+  background: #ffffff;
+  border: 1px solid #e1e0d9;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+.topp {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: .5rem;
+}
+.titel { font-size: 20px; font-weight: 600; }
+.liten { font-size: 13px; color: #6b6a65; }
+.rad {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.ruta {
+  background: #f6f5f1;
+  border-radius: 8px;
+  padding: 14px 16px;
+  max-width: 300px;
+}
+.ruta-rubrik { font-size: 15px; color: #6b6a65; margin-bottom: 6px; }
+#kvar { font-size: 64px; line-height: 1; font-weight: 500; }
+#kvartxt { font-size: 14px; color: #6b6a65; margin-top: 6px; }
+#status {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.linje {
+  border-top: 1px solid #e1e0d9;
+  margin-top: 1rem;
+  padding-top: .75rem;
+}
+.forklaring {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 6px 0;
+  font-size: 12px;
+  color: #6b6a65;
+}
+.forklaring span { display: flex; align-items: center; gap: 4px; }
+.reglage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1rem;
+  font-size: 13px;
+  color: #6b6a65;
+}
+.reglage input { flex: 1; }
