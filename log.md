@@ -2,9 +2,25 @@
 
 Här skriver vi vad vi har gjort i projektet, dag för dag.
 
-## 1 december 2026: skiss på dashboarden
+## 30 november 2026: Brainstorm av dashboard på tavla
 
-Idag gjorde vi en skiss på hur dashboarden ska se ut. Först ritade vi på whiteboarden. Sedan gjorde vi en version på datorn.
+Här gjorde vi enkla och tydliga skisser genom att rita på whiteboard.
+
+Våra första skisser
+
+![De första idéerna](dashboard/bilder/bild1.jpeg)
+
+Mer fördjupad
+
+![Andra idéer](dashboard/bilder/bild2.jpeg)
+
+Tydligare idée av visualiseringen
+
+![Våran huvud ide](dashboard/bilder/bild3.jpeg)
+
+## 1 december 2026: Prototyp på dashboarden
+
+Idag gjorde vi en prototyp på hur dashboarden ska se ut på en dator skärm.
 
 ### Det här ska dashboarden visa
 
