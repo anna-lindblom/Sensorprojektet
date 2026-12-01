@@ -30,5 +30,6 @@ Här skapas en tidsplan för Växtkollen så projektet håller tempo och är kla
 
 ### Måndag 30/11
 - Brainstorma idéer för hur datan ska se ut visuellt
+    - Prototyp av dashboard
 - Fundera vidare på vad kunskapen är i vårat projekt
 - Börja med tidsplan
