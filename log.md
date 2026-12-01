@@ -6,11 +6,11 @@ Här skriver vi vad vi har gjort i projektet, dag för dag.
 
 Här gjorde vi enkla och tydliga skisser genom att rita på whiteboard.
 
-![De första idéerna](dashboard/bilder/forstabild.png)
+![De första idéerna](dashboard/bilder/bild1.jpeg)
 
-![Andra idéer](dashboard/bilder/andraide.png)
+![Andra idéer](dashboard/bilder/bild2.jpeg)
 
-![Våran huvud ide](dashboard/bilder/huvudide.png)
+![Våran huvud ide](dashboard/bilder/bild3.jpeg)
 
 ## 1 december 2026: Prototyp på dashboarden
 
