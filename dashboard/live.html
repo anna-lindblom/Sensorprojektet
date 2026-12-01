@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Växtkollen live</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ram">
+  <div class="kort">
+    <div class="topp">
+      <span class="titel">Växtkollen</span>
+      <span class="liten">Garderobsblomma</span>
+    </div>
+
+    <div class="rad">
+      <!-- Blomkrukan -->
+      <svg viewBox="0 0 240 240" width="100%">
+        <g id="plant" transform="translate(120,128)"></g>
+        <polygon points="70,130 170,130 162,232 78,232" fill="#2C2C2A"/>
+        <rect x="66" y="124" width="108" height="10" rx="3" fill="#1F1F1D"/>
+        <clipPath id="jc"><polygon points="77,140 163,140 156,224 84,224"/></clipPath>
+        <polygon id="jord" points="77,140 163,140 156,224 84,224" fill="#8B6A42"/>
+        <g clip-path="url(#jc)">
+          <rect id="fukt" x="70" y="180" width="100" height="60" fill="#378ADD" opacity="0.35"/>
+        </g>
+        <text id="proc" x="120" y="190" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="500">-- %</text>
+      </svg>
+
+      <!-- Dagar kvar -->
+      <div>
+        <div class="ruta">
+          <div class="ruta-rubrik">Dagar kvar till vattning</div>
+          <div id="kvar">--</div>
+          <div id="kvartxt">Väntar på data från sensorn...</div>
+        </div>
+        <div id="status"></div>
+      </div>
+    </div>
+
+    <!-- Diagrammet -->
+    <div class="linje">
+      <div class="topp">
+        <span style="font-size:15px;font-weight:500">Senaste mätningarna</span>
+        <span class="liten" id="senast">Ingen data än</span>
+      </div>
+      <div class="forklaring">
+        <span><span style="width:14px;height:2px;background:#2a78d6"></span>Jordfukt</span>
+        <span><span style="width:14px;border-top:2px dashed #d03b3b"></span>Dags att vattna (30 %)</span>
+      </div>
+      <div style="position:relative;height:220px"><canvas id="hist"></canvas></div>
+      <div class="liten" style="margin-top:6px">Dagar kvar är en uppskattning. Vi räknar med att jorden torkar cirka 9 % per dag.</div>
+    </div>
+  </div>
+  <div class="liten" style="margin-top:10px" id="anslutning">Kopplar till MQTT...</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
+<script>
+// Samma broker och topic som ESP32 skickar till
+const BROKER = 'wss://test.mosquitto.org:8081';
+const TOPIC = 'mdu/vaxtkollen/jordfukt';
+const GRANS = 30;          // under 30 % ska man vattna
+const TORKAR_PER_DAG = 9;  // ungefär hur många % jorden torkar per dag
+const MAX_PUNKTER = 30;    // hur många mätningar diagrammet visar
+
+// Blandar två färger. t = 0 ger färg a, t = 1 ger färg b
+function mix(a, b, t) {
+  const p = x => [1, 3, 5].map(i => parseInt(x.substr(i, 2), 16));
+  const A = p(a), B = p(b);
+  return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')';
+}
+
+// Ritar garderobsblomman. t = hur fuktig jorden är (0 till 1)
+const stems = [{a:-38,L:62},{a:-18,L:84},{a:-4,L:104},{a:10,L:92},{a:26,L:76},{a:42,L:58}];
+const LEAF = 'M0 0 Q9 -5.5 18 0 Q9 5.5 0 0';
+function drawPlant(t) {
+  const leafCol = mix('#B08A3A', '#2F4F2A', Math.min(1, t * 1.5));
+  const shine   = mix('#C9A85A', '#4E7445', Math.min(1, t * 1.5));
+  const stemCol = mix('#8A7A3A', '#3F5E30', Math.min(1, t * 1.5));
+  const la = -25 + 70 * t;
+  let h = '';
+  stems.forEach((s, k) => {
+    const sg = s.a === 0 ? 1 : Math.sign(s.a);
+    const ang = s.a + sg * (1 - t) * 38;
+    h += '<g transform="rotate(' + ang + ')">';
+    h += '<line x1="0" y1="0" x2="0" y2="' + (-s.L) + '" stroke="' + stemCol + '" stroke-width="3" stroke-linecap="round"/>';
+    for (let y = 16; y < s.L - 4; y += 11) {
+      const f = (k + y) % 2 ? leafCol : shine;
+      h += '<path d="' + LEAF + '" fill="' + f + '" transform="translate(1,' + (-y) + ') rotate(' + (-la) + ')"/>';
+      h += '<path d="' + LEAF + '" fill="' + f + '" transform="translate(-1,' + (-y) + ') scale(-1,1) rotate(' + (-la) + ')"/>';
+    }
+    h += '<path d="' + LEAF + '" fill="' + leafCol + '" transform="translate(0,' + (-s.L + 2) + ') rotate(-90)"/>';
+    h += '</g>';
+  });
+  document.getElementById('plant').innerHTML = h;
+}
+
+// Diagrammet
+const ch = new Chart(document.getElementById('hist'), {
+  type: 'line',
+  data: {
+    labels: [],
+    datasets: [
+      { data: [], borderColor: '#2a78d6', backgroundColor: 'rgba(42,120,214,.1)', fill: true,
+        borderWidth: 2, tension: 0.2, pointRadius: 3, pointBackgroundColor: '#2a78d6' },
+      { data: [], borderColor: '#d03b3b', borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0, fill: false }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { min: 0, max: 100, ticks: { color: '#898781', callback: v => v + ' %' }, grid: { color: '#e1e0d9' } },
+      x: { ticks: { color: '#898781', maxTicksLimit: 6 }, grid: { display: false } }
+    }
+  }
+});
+
+// Uppdaterar hela sidan med ett nytt värde
+function visa(v) {
+  const t = v / 100;
+  drawPlant(t);
+  document.getElementById('jord').setAttribute('fill', mix('#D8BC8A', '#4A2F17', t));
+  document.getElementById('fukt').setAttribute('y', 224 - 84 * t);
+  document.getElementById('proc').textContent = v + ' %';
+
+  const kvar = v < GRANS ? 0 : Math.ceil((v - GRANS) / TORKAR_PER_DAG);
+  const kv = document.getElementById('kvar');
+  kv.textContent = kvar === 0 ? 'Idag' : kvar;
+  kv.style.color = kvar === 0 ? '#c0392b' : (kvar <= 2 ? '#b9770e' : '#2c2c2a');
+  document.getElementById('kvartxt').textContent =
+    kvar === 0 ? 'Ge 2 dl vatten nu' : (kvar === 1 ? 'Vattna i morgon' : 'Vattna om ' + kvar + ' dagar');
+
+  const s = document.getElementById('status');
+  if (v < 30)      { s.textContent = 'Dags att vattna';       s.style.background = '#fbe4e1'; s.style.color = '#a32d22'; }
+  else if (v < 60) { s.textContent = 'Snart dags att vattna'; s.style.background = '#fcefd6'; s.style.color = '#8a5a0b'; }
+  else             { s.textContent = 'Lagom fuktigt';         s.style.background = '#e3f1dc'; s.style.color = '#3b6d11'; }
+
+  const tid = new Date().toLocaleTimeString('sv-SE');
+  document.getElementById('senast').textContent = 'Senast: ' + tid;
+  ch.data.labels.push(tid);
+  ch.data.datasets[0].data.push(v);
+  ch.data.datasets[1].data.push(GRANS);
+  if (ch.data.labels.length > MAX_PUNKTER) {
+    ch.data.labels.shift();
+    ch.data.datasets.forEach(d => d.data.shift());
+  }
+  ch.update();
+}
+
+drawPlant(0.6);
+
+// Kopplar till MQTT och lyssnar på sensorn
+const klient = mqtt.connect(BROKER);
+const info = document.getElementById('anslutning');
+klient.on('connect', () => {
+  info.textContent = 'Kopplad till MQTT. Lyssnar på ' + TOPIC;
+  klient.subscribe(TOPIC);
+});
+klient.on('message', (topic, meddelande) => {
+  const v = parseInt(meddelande.toString());
+  if (!isNaN(v)) visa(Math.max(0, Math.min(100, v)));
+});
+klient.on('error', () => { info.textContent = 'Kunde inte koppla till MQTT.'; });
+klient.on('offline', () => { info.textContent = 'Tappade kontakten med MQTT. Försöker igen...'; });
+</script>
+</body>
+</html>
