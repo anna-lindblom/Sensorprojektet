@@ -8,13 +8,13 @@ Här gjorde vi enkla och tydliga skisser genom att rita på whiteboard.
 
 ![De första idéerna](dashboard/bilder/forstabild.png)
 
-![Dashboarden dag 0](dashboard/bilder/andraide.png)
+![Andra idéer](dashboard/bilder/andraide.png)
 
-![Dashboarden dag 0](dashboard/bilder/huvudide.png)
+![Våran huvud ide](dashboard/bilder/huvudide.png)
 
 ## 1 december 2026: Prototyp på dashboarden
 
-Idag gjorde vi en skiss på hur dashboarden ska se ut på en dator skärm.
+Idag gjorde vi en prototyp på hur dashboarden ska se ut på en dator skärm.
 
 ### Det här ska dashboarden visa
 
