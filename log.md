@@ -6,7 +6,7 @@ Här skriver vi vad vi har gjort i projektet, dag för dag.
 
 Här gjorde vi enkla och tydliga skisser genom att rita på whiteboard.
 
-![Dashboarden dag 0](dashboard/bilder/forstabild.jpeg)
+![De första idéerna](dashboard/bilder/forstabild.png)
 
 ![Dashboarden dag 0](dashboard/bilder/andraide.jpeg)
 
