@@ -8,9 +8,9 @@ Här gjorde vi enkla och tydliga skisser genom att rita på whiteboard.
 
 ![De första idéerna](dashboard/bilder/forstabild.png)
 
-![Dashboarden dag 0](dashboard/bilder/andraide.jpeg)
+![Dashboarden dag 0](dashboard/bilder/andraide.png)
 
-![Dashboarden dag 0](dashboard/bilder/huvudide.jpeg)
+![Dashboarden dag 0](dashboard/bilder/huvudide.png)
 
 ## 1 december 2026: Prototyp på dashboarden
 
