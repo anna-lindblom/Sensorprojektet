@@ -20,3 +20,15 @@ Här skapas en tidsplan för Växtkollen så projektet håller tempo och är kla
 - 11/12 GUI klart
 
 - 17/12 Slutredovisning av projektet
+# Tidsplan - Sensorprojektet
+
+### Torsdag 19/11
+- Brainstorma möjliga idéer av projekt
+    - Bestämma målgrupp
+    - Sensor
+    - Information och kunskapen
+
+### Måndag 30/11
+- Brainstorma idéer för hur datan ska se ut visuellt
+- Fundera vidare på vad kunskapen är i vårat projekt
+- Börja med tidsplan
