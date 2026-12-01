@@ -6,9 +6,15 @@ Här skriver vi vad vi har gjort i projektet, dag för dag.
 
 Här gjorde vi enkla och tydliga skisser genom att rita på whiteboard.
 
+Våra första skisser
+
 ![De första idéerna](dashboard/bilder/bild1.jpeg)
 
+Mer fördjupad
+
 ![Andra idéer](dashboard/bilder/bild2.jpeg)
+
+Tydligare idée av visualiseringen
 
 ![Våran huvud ide](dashboard/bilder/bild3.jpeg)
 
