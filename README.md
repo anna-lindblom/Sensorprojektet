@@ -28,7 +28,7 @@ Genom dagliga sensorvärden och historik ser man hur fort växter torkar upp eft
 
 ## Presentation och visualisering
 
-Informationen som visas:
+
 
 - Nedräkning - antal dagar kvar till nästa vattning
 - Illustration - en växt som gradvis blir mer ledsen desto mer den torkar
