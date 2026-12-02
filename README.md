@@ -23,7 +23,6 @@ I det här projektet har vi valt att avgränsa oss till en krukväxt, en gardero
 - Jordfuktsensor - sticks ner i jorden och mäter jordfuktigheten i procent.
 <img width="4096" height="3072" alt="Jordfuktighetssensorn vi använder oss av i det här projektet" src="https://github.com/user-attachments/assets/207cf1c1-8814-446f-b506-69e5b9421487" />
 
-
 ## Kunskap och nytta
 Genom dagliga sensorvärden och historik ser man hur fort växter torkar upp efter en vattning, hur många dagar det tar tills det är dags för nästa vattning. Det blir då lättare för användaren att hålla växten vid liv eftersom hen får en påminnelse om att vattna i tid, innan växten torkar ut och vissnar helt, och inte heller vattnar för tidigt och dränker växten.
 
