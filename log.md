@@ -135,3 +135,8 @@ mosquitto_sub -h test.mosquitto.org -t "mdu/vaxtkollen/#" -v
 - Sätta sensorn i krukan och se hur mycket fukten sjunker per dag.
 - Ändra 9 % per dag om blomman torkar snabbare eller långsammare.
 - Bygga samma dashboard i Node-RED.
+
+
+## Onsdag 2 december - hemarbete
+- Uppdaterat och strukturerat om README.md med aktuell information och bilder inför presentationen på fredag.
+- Lagt in länk till loggboken.
