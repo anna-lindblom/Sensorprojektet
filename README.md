@@ -42,4 +42,5 @@ Informationen som visas:
 [Tidsplan](https://github.com/anna-lindblom/Sensorprojektet/blob/main/Tidsplan.md)
 
 ## Projektets loggbok
+[Loggbok Växtkollen](https://github.com/anna-lindblom/Sensorprojektet/blob/main/log.md)
 
