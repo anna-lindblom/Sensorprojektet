@@ -27,9 +27,9 @@ I det här projektet har vi valt att avgränsa oss till en krukväxt, en gardero
 Genom dagliga sensorvärden och historik ser man hur fort växter torkar upp efter en vattning, hur många dagar det tar tills det är dags för nästa vattning. Det blir då lättare för användaren att hålla växten vid liv eftersom hen får en påminnelse om att vattna i tid, innan växten torkar ut och vissnar helt, och inte heller vattnar för tidigt och dränker växten.
 
 ## Presentation och visualisering
+![Förslag på visualisering](dashboard/bilder/dag0.png)
 
-
-
+### Vad som visas 
 - Nedräkning - antal dagar kvar till nästa vattning
 - Illustration - en växt som gradvis blir mer ledsen desto mer den torkar
 - Färgindikatorer:
