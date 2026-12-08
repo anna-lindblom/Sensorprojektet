@@ -4,4 +4,4 @@
 
 Länkar till full kod:
 
-[HTML](dashboard/index.html) · [CSS](log.md)
+[HTML](dashboard/index.html) · [CSS](dashboard/css/style.css)
