@@ -25,7 +25,7 @@ och `<canvas>`för att sätta upp diagrammets område:
 <canvas id="hist"></canvas>
 ```
 
-## CSS - Sidans utseende
+### CSS - Sidans utseende
 CSS används för att bestämma hur HTML-element ska visas.
 
 Exempel:
