@@ -35,3 +35,14 @@ body {
     font-family: system-ui;
 }
 ```
+Här ändras bakgrundens färg och typsnitt.
+
+Vi använda även CSS för att skapa kort-layouten:
+```CSS
+.kort {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem;
+}
+```
+Detta gör att informationen visas i ett tydligt kort.
