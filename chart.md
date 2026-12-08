@@ -69,4 +69,4 @@ Vi använda även CSS för att skapa kort-layouten:
 ```
 Detta gör att informationen visas i ett tydligt kort.
 
-<img src="dashboard/bilder/grid.png" width="500">
+<img src="dashboard/bilder/kort.png" width="500">
