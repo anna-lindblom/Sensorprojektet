@@ -1,7 +1,6 @@
 # Växtkollen lärdomar
 
 ## HTML/CSS-kod
-
 Länkar till full kod:
 [HTML](dashboard/index.html) · [CSS](dashboard/css/style.css)
 
@@ -24,4 +23,15 @@ För knappar,
 och `<canvas>`för att sätta upp diagrammets område:
 ```html
 <canvas id="hist"></canvas>
+```
+
+## CSS - Sidans utseende
+CSS används för att bestämma hur HTML-element ska visas.
+
+Exempel:
+```CSS
+body {
+    background: #f1efe8;
+    font-family: system-ui;
+}
 ```
