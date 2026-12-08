@@ -5,5 +5,18 @@
 Länkar till full kod:
 [HTML](dashboard/index.html) · [CSS](dashboard/css/style.css)
 
-### HTML - Skapa plats för Visualisering/Diagram
-För att visa ett diagram med Chart.js behövs först ett HTML-element där diagrammet kan ritas. Vi använde elementet `<canvas>`
+### HTML - Sidans struktur
+HTML används för att skapa innehållet på en webbsida. I vårt projekt användes HTML för att bygga upp dashboarden som visar information om växtens jordfuktighet på ett lättläsligt sätt.
+
+Exempel:
+```html
+<div class="ram">
+    <div class="kort">
+```
+`<div>`används för att gruppera innehåll och skapa tydlig struktur på sidan.
+
+Vi använde även HTML-element som:
+```html
+<button id="visa">Visa historik ▼</button>
+```
+För knappar.
