@@ -47,29 +47,6 @@ För att visa fuktnivån, alltså hur ledsen eller glad växten ser ut, använde
 
 När värdena ändras kan Javascript ändra dessa objekt för att visa hur torr eller blöt jorden är.
 
-SVG (rityta)
-     │
-     ▼
-┌─────────────┐
-│  Polygon    │ ──► Kruka + Jord
-└─────────────┘
-
-┌─────────────┐
-│    Rect     │ ──► Vatten/Fukt
-└─────────────┘
-
-┌─────────────┐
-│    Text     │ ──► 85 %
-└─────────────┘
-
-     │
-     ▼
-Javascript uppdaterar objekten
-     │
-     ▼
-Växten ändrar utseende när
-jordfuktigheten förändras
-
 ### CSS - Sidans utseende
 CSS används för att bestämma hur HTML-element ska visas.
 
