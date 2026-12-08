@@ -197,3 +197,56 @@ ESP32 måste ha ström och vara kopplad till wifi. Arduino IDE behöver inte var
 - Visa allt på statuspresentationen fredag 4/12.
 - Sätta sensorn i krukan och mäta i några dagar.
 - Byta ut "9 % per dag" mot det riktiga värdet.
+
+## 8 december 2026: sensorn i garderobsblomman
+
+Abraham och Anton satte sensorn i garderobsblomman i skolan och mätte riktiga värden.
+
+### Vad vi gjorde
+
+1. Stack ner sensorn i jorden, upp till den vita linjen.
+2. Läste av värdet i Serial Monitor.
+3. Vattnade med 2 dl och läste av igen efter några minuter.
+
+### Våra mätningar
+
+| När | Värde | Fukt |
+|---|---|---|
+| I luften | cirka 2900 | 0 % |
+| I jorden före vattning | cirka 1200 | 93 % |
+| I jorden efter 2 dl vatten | cirka 1040 | 100 % |
+
+### Vad vi lärde oss
+
+- Blomman hade inte vattnats på länge, men sensorn visade ändå 93 %. Jorden längre ner höll kvar mycket fukt.
+- När vi vattnade gick värdet ner från 1200 till 1040. Sensorn reagerar alltså på vatten.
+- Luft och ett glas vatten är inte samma sak som jord. Därför bytte vi `blot` till värdet från nyvattnad jord:
+
+```cpp
+int torr = 2900;   // värdet i luft
+int blot = 1040;   // värdet i nyvattnad jord
+```
+
+- Vi lade till att Serial Monitor visar både värdet och procenten:
+
+```cpp
+Serial.print("Värde: ");
+Serial.print(varde);
+Serial.print("   Skickade: ");
+Serial.print(procent);
+Serial.println(" %");
+```
+
+### Hur ofta vi mäter
+
+Vi testade med `delay(2500);`, alltså en mätning var 2,5 sekund. Då syns det snabbt i dashboarden när man vattnar.
+
+```cpp
+delay(2500);   // mät var 2,5 sekund
+```
+
+### Nästa steg
+
+- Låta sensorn sitta kvar och se hur värdet stiger när jorden torkar.
+- När jorden känns helt torr byter vi `torr` till det värdet.
+- Räkna ut hur många procent jorden torkar per dag och byta ut gissningen 9 %.
