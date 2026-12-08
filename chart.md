@@ -47,4 +47,4 @@ Vi använda även CSS för att skapa kort-layouten:
 ```
 Detta gör att informationen visas i ett tydligt kort.
 
-<img src="vaxtkollen/dashboard/bilder/grid.png">
+<img src="dashboard/bilder/grid.png">
