@@ -19,4 +19,9 @@ Vi använde även HTML-element som:
 ```html
 <button id="visa">Visa historik ▼</button>
 ```
-För knappar.
+För knappar,
+
+och `<canvas>`för att sätta upp diagrammets område:
+```html
+<canvas id="hist"></canvas>
+```
