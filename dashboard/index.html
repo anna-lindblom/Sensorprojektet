@@ -35,11 +35,15 @@
           <div id="kvar">7</div>
           <div id="kvartxt"></div>
         </div>
-        <div id="status"></div>
+        <div id="status"><span id="prick"></span><span id="statustext"></span></div>
       </div>
     </div>
 
-    <!-- Diagrammet -->
+    <!-- Knappen visar diagrammet -->
+    <button id="visa">Visa historik ▼</button>
+
+    <!-- Diagrammet glider ner när man trycker -->
+    <div id="glid">
     <div class="linje">
       <div class="topp">
         <span style="font-size:15px;font-weight:500">Sedan senaste vattning</span>
@@ -52,6 +56,7 @@
       </div>
       <div style="position:relative;height:220px"><canvas id="hist"></canvas></div>
       <div class="liten" style="margin-top:6px">2 dl vatten räcker i ungefär 6 dagar. Jorden torkar cirka 9 % per dag.</div>
+    </div>
     </div>
   </div>
 
@@ -142,10 +147,13 @@ function upd() {
   document.getElementById('kvartxt').textContent =
     kvar === 0 ? 'Ge 2 dl vatten nu' : (kvar === 1 ? 'Vattna i morgon' : 'Vattna om ' + kvar + ' dagar');
 
-  const s = document.getElementById('status');
-  if (v < 30)      { s.textContent = 'Dags att vattna';       s.style.background = '#fbe4e1'; s.style.color = '#a32d22'; }
-  else if (v < 60) { s.textContent = 'Snart dags att vattna'; s.style.background = '#fcefd6'; s.style.color = '#8a5a0b'; }
-  else             { s.textContent = 'Lagom fuktigt';         s.style.background = '#e3f1dc'; s.style.color = '#3b6d11'; }
+  let text, farg;
+  if (v < 30)      { text = 'Dags att vattna';       farg = '#a32d22'; }
+  else if (v < 60) { text = 'Snart dags att vattna'; farg = '#8a5a0b'; }
+  else             { text = 'Lagom fuktigt';         farg = '#3b6d11'; }
+  document.getElementById('statustext').textContent = text;
+  document.getElementById('status').style.color = farg;
+  document.getElementById('prick').style.background = farg;
 
   const ds = ch.data.datasets[0];
   ds.pointRadius = vals.map((_, i) => i === d ? 7 : 3);
@@ -154,6 +162,18 @@ function upd() {
 }
 r.addEventListener('input', upd);
 upd();
+
+// knappen som visar och döljer diagrammet
+const knapp = document.getElementById('visa');
+knapp.addEventListener('click', function () {
+  const glid = document.getElementById('glid');
+  glid.classList.toggle('oppen');
+  if (glid.classList.contains('oppen')) {
+    knapp.textContent = 'Dölj historik ▲';
+  } else {
+    knapp.textContent = 'Visa historik ▼';
+  }
+});
 </script>
 </body>
 </html>

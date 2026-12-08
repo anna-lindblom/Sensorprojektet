@@ -41,12 +41,40 @@ body {
 #kvar { font-size: 64px; line-height: 1; font-weight: 500; }
 #kvartxt { font-size: 14px; color: #6b6a65; margin-top: 6px; }
 #status {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 22px;
   font-weight: 500;
+}
+#prick {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+#visa {
+  margin-top: 16px;
+  padding: 8px 14px;
+  border: 1px solid #e1e0d9;
+  border-radius: 8px;
+  background: #f6f5f1;
+  color: #2c2c2a;
+  font-size: 14px;
+  cursor: pointer;
+}
+#visa:hover { background: #ecebe5; }
+/* diagrammet är dolt tills man trycker på knappen */
+#glid {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.6s ease, opacity 0.6s ease;
+}
+#glid.oppen {
+  max-height: 600px;
+  opacity: 1;
 }
 .linje {
   border-top: 1px solid #e1e0d9;

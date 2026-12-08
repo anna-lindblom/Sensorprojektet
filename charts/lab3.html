@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Charts LAB 3 - Växtkollen</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Charts LAB 3 - Växtkollen</h1>
+
+  <div style="max-width: 700px;">
+    <canvas id="myChart"></canvas>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('myChart');
+
+    // påhittad data: en mätning per dag efter att vi vattnat med 2 dl
+    const myLabels = ['Tis 8/12', 'Ons 9/12', 'Tor 10/12', 'Fre 11/12', 'Lör 12/12', 'Sön 13/12', 'Mån 14/12', 'Tis 15/12', 'Ons 16/12'];
+    const myValues = [100, 91, 82, 73, 64, 55, 46, 37, 28];
+
+    // gränsen då man ska vattna, samma värde varje dag
+    const myLimit = [30, 30, 30, 30, 30, 30, 30, 30, 30];
+
+    const myChartConfig = {
+      type: 'line',
+      data: {
+        labels: myLabels,
+        datasets: [
+          {
+            label: 'Jordfukt (%)',
+            data: myValues,
+            borderColor: '#2a78d6',
+            backgroundColor: '#2a78d633',
+            fill: true
+          },
+          {
+            label: 'Dags att vattna (30 %)',
+            data: myLimit,
+            borderColor: '#d03b3b',
+            borderDash: [6, 4],
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        plugins: {
+          title: {
+            display: true,
+            text: 'Jordfukt i garderobsblomman efter vattning'
+          }
+        },
+        scales: {
+          y: { min: 0, max: 100, title: { display: true, text: 'Fukt (%)' } }
+        }
+      }
+    };
+
+    new Chart(ctx, myChartConfig);
+  </script>
+</body>
+</html>
