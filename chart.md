@@ -6,7 +6,7 @@ Länkar till full kod:
 
 ### HTML - Sidans struktur
 HTML används för att skapa innehållet på en webbsida. I vårt projekt användes HTML för att bygga upp dashboarden som visar information om växtens jordfuktighet på ett lättläsligt sätt.
-
+#
 Klassiska exempel:
 ```html
 <div class="ram">
@@ -24,7 +24,7 @@ och `<canvas>`för att sätta upp diagrammets område:
 ```html
 <canvas id="hist"></canvas>
 ```
-
+#
 Hur vi visualiserade __krukväxten__:
 
 För att visa växten använde vi __SVG__. 
@@ -49,7 +49,7 @@ När värdena ändras kan __Javascript__ ändra dessa objekt för att visa hur t
 
 ### CSS - Sidans utseende
 CSS används för att bestämma hur HTML-element ska visas.
-
+#
 Exempel:
 ```CSS
 body {
