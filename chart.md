@@ -46,6 +46,9 @@ För att visa __fuktnivån__, alltså hur ledsen eller glad växten ser ut, anv�
 ```
 
 När värdena ändras kan __Javascript__ ändra dessa objekt för att visa hur torr eller blöt jorden är.
+
+![växtkrukan](dashboard/bilder/kruk.gif)
+
 #
 ### CSS - Sidans utseende
 CSS används för att bestämma hur HTML-element ska visas.
