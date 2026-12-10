@@ -250,3 +250,15 @@ delay(2500);   // mät var 2,5 sekund
 - Låta sensorn sitta kvar och se hur värdet stiger när jorden torkar.
 - När jorden känns helt torr byter vi `torr` till det värdet.
 - Räkna ut hur många procent jorden torkar per dag och byta ut gissningen 9 %.
+
+## 10 december 2026: Presentation
+
+Jobbade vidare med presentationen på fredag 11/12
+
+Samtal med gruppmedlemmar.
+
+Fördelade jobbet mellan gruppmedlemmar.
+
+Kollade hur det fungerar med Node-RED.
+
+Kollade vilka delar man behöver för en behållare för att skydda sensorn.
