@@ -2,7 +2,7 @@
 
 ## Det här behövs för Chart.js
 Bara tre saker.
-#
+
 ### 1. Hämta Chart.js
 ```html
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
