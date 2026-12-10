@@ -73,3 +73,23 @@ Vi använda även CSS för att skapa kort-layouten:
 Detta gör att informationen visas i ett tydligt kort.
 
 <img src="dashboard/bilder/kort.png" width="600">
+#
+CSS används också för att skapa en mjuk animation när användaren visar eller döljer historikdiagrammet.
+```CSS
+#glid {
+ max-height: 0;
+ overflow: hidden;
+ opacity: 0;
+ transition: max-height 0.6s ease, opacity 0.6s ease;
+}
+```
+Diagrammet är från början dolt men sedan blir den synlig
+
+När användaren klickar på knappen så syns diagrammet.
+```CSS
+#glid.oppen {
+ max-height: 600px;
+ opacity: 1;
+}
+```
+Diagrammet visas gradvis istället för att dyka upp direkt.
