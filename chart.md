@@ -52,8 +52,6 @@ Vi använde även HTML-element som:
 <button id="visa">Visa historik ▼</button>
 ```
 För knappar för att utvidga en graf som visar historiken.
-
-```
 #
 Hur vi visualiserade __krukväxten__:
 
