@@ -62,7 +62,7 @@ body {
 ```
 Här ändras bakgrundens färg och typsnitt.
 
-Vi använda även CSS för att skapa kort-layouten:
+Vi använde även CSS för att skapa en kortliknande behållare för dashboarden:
 ```CSS
 .kort {
     background: #ffffff;
@@ -70,7 +70,7 @@ Vi använda även CSS för att skapa kort-layouten:
     padding: 1.25rem;
 }
 ```
-Detta gör att informationen visas i ett tydligt kort.
+Detta gör att informationen visas på ett tydligare sätt.
 
 <img src="dashboard/bilder/kort.png" width="600">
 #
