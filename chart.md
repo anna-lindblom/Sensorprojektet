@@ -45,7 +45,7 @@ För att visa __fuktnivån__, alltså hur ledsen eller glad växten ser ut, anv�
 <rect id="fukt" x="70" y="180" width="100" height="60" fill="#378ADD" opacity="0.35"/>
 ```
 
-När värdena ändras kan __Javascript__ ändra dessa objekt för att visa hur torr eller blöt jorden är.
+När värdena ändras kan __Javascript__ ändra dessa objekt för att visa hur torr eller blöt växten är.
 
 ![växtkrukan](dashboard/bilder/kruk.gif)
 
