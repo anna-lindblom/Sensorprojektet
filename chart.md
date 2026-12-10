@@ -1,5 +1,38 @@
 # Växtkollen lärdomar
 
+## Det här behövs för Chart.js
+Bara tre saker.
+#
+### 1. Hämta Chart.js
+```html
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+```
+#
+### 2. En yta att rita på
+```html
+<canvas id="myChart"></canvas>
+```
+#
+### 3. Säg vad som ska ritas
+```js
+new Chart(document.getElementById('myChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Mån', 'Tis'],
+    datasets: [{ data: [90, 80] }]
+  }
+});
+```
+- `type` = vilket diagram
+- `labels` = texten under
+- `data` = värdena
+#
+### Det här säger vi
+> 1. "För att rita ett diagram med Chart.js behöver man bara tre saker."
+> 2. "Först hämtar vi Chart.js från nätet med en rad i `head`."
+> 3. "Sedan behöver vi en canvas. Det är som ett tomt papper som diagrammet ritas på."
+> 4. "Till sist säger vi med JavaScript vad som ska ritas: vilket diagram, texten under och värdena."
+
 ## HTML/CSS-kod
 Länkar till full kod:
 [HTML](dashboard/index.html) · [CSS](dashboard/css/style.css)
@@ -145,6 +178,13 @@ ch.data.datasets[0].data.push(v);   // lägg till värdet
 ch.update();                        // rita om
 ```
 `push()` lägger till värdet. `update()` gör att det syns.
+#
+### Det här säger vi
+> 1. "Sensorn mäter hur blöt jorden är och ger ett tal."
+> 2. "Talet säger inget för användaren, så ESP32 gör om det till procent."
+> 3. "ESP32 skickar procenten över wifi till en adress som heter topic."
+> 4. "Webbsidan lyssnar på samma adress."
+> 5. "När ett värde kommer lägger vi till det med `push`, och `update` ritar en ny punkt."
 #
 ### Kom ihåg
 - Sensorn ger ett __tal__. ESP32 gör det till __procent__.
