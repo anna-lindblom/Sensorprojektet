@@ -102,7 +102,6 @@ Vi använde även CSS för att skapa en kortliknande behållare för dashboarden
 ```
 Detta gör att informationen visas på ett tydligare sätt.
 
-<img src="dashboard/bilder/kort.png" width="600">
 #
 CSS används också för att skapa en mjuk animation när användaren visar eller döljer historikdiagrammet.
 
