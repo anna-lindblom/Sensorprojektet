@@ -45,12 +45,7 @@ Vi använde även HTML-element som:
 ```html
 <button id="visa">Visa historik ▼</button>
 ```
-För knappar för att utvidga en graf som visar historiken,
-
-och `<canvas>`för att sätta upp diagrammets område:
-```html
-<canvas id="hist"></canvas>
-```
+För knappar för att utvidga en graf som visar historiken.
 #
 Hur vi visualiserade __krukväxten__:
 
@@ -60,19 +55,19 @@ För att visa växten använde vi __SVG__.
 ```
 SVG gör det möjligt att __skapa grafik__ direkt i HTML utan att använda bilder.
 
-För __jorden__ använde vi oss ut av `<polygon>`.
+För __jorden__ och __krukan__ använde vi oss ut av `<polygon>`.
 ```html
 <polygon points="70,130 170,130 162,232 78,232" fill="#2C2C2A"/>
 <polygon id="jord" points="77,140 163,140 156,224 84,224" fill="#8B6A42"/>
 ```
 
-För att visa __fuktnivån__, alltså hur ledsen eller glad växten ser ut, använde vi `<rect>`.
+För att visa ändringen av __fuktnivån__, alltså visualiseringen av vattennivån använde vi elementet `<rect>`.
 ```html
 <rect x="66" y="124" width="108" height="10" rx="3" fill="#1F1F1D"/>
 <rect id="fukt" x="70" y="180" width="100" height="60" fill="#378ADD" opacity="0.35"/>
 ```
 
-När värdena ändras kan __Javascript__ ändra dessa objekt för att visa hur torr eller blöt växten är.
+När värdena ändras kan __Javascript__ ändra dessa objekt för att visa den respektive fuktighetsnivån.
 
 ![växtkrukan](dashboard/bilder/kruk.gif)
 
@@ -99,7 +94,6 @@ Vi använde även CSS för att skapa en kortliknande behållare för dashboarden
 ```
 Detta gör att informationen visas på ett tydligare sätt.
 
-<img src="dashboard/bilder/kort.png" width="600">
 #
 CSS används också för att skapa en mjuk animation när användaren visar eller döljer historikdiagrammet.
 
