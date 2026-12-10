@@ -18,7 +18,7 @@ Vi använde även HTML-element som:
 ```html
 <button id="visa">Visa historik ▼</button>
 ```
-För knappar för att utvidga historiken,
+För knappar för att utvidga en graf som visar historiken,
 
 och `<canvas>`för att sätta upp diagrammets område:
 ```html
