@@ -96,4 +96,4 @@ När användaren klickar på knappen så syns diagrammet.
 ```
 Diagrammet visas gradvis istället för att dyka upp direkt.
 
-<img src="dashboard/bilder/hist.png" width="550" height="500">
+<img src="dashboard/bilder/hist.png" width="550" height="300">
