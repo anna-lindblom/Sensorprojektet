@@ -97,3 +97,56 @@ När användaren klickar på knappen så syns diagrammet.
 Diagrammet visas gradvis istället för att dyka upp direkt.
 
 <img src="dashboard/bilder/hist.png" width="550" height="490">
+
+## Från sensor till diagram
+Länkar till full kod:
+[ESP32](esp32/vaxtkollen/vaxtkollen.ino) · [Live-dashboard](dashboard/live.html)
+
+Datan går i fem steg:
+```
+Sensor → ESP32 → MQTT → Webbsida → Diagram
+```
+
+| Steg | Vad händer? |
+|---|---|
+| 1. Sensor | Mäter hur blöt jorden är |
+| 2. ESP32 | Gör om mätningen till procent |
+| 3. MQTT | Skickar procenten över wifi |
+| 4. Webbsida | Tar emot procenten |
+| 5. Diagram | Ritar en ny punkt |
+#
+### 1. Sensorn mäter
+```cpp
+int varde = analogRead(34);
+```
+Sensorn ger ett tal, till exempel `1200`.
+#
+### 2. ESP32 gör om till procent
+```cpp
+int procent = map(varde, 2900, 1040, 0, 100);
+```
+`2900` = torrt (0 %). `1040` = blött (100 %).
+#
+### 3. ESP32 skickar
+```cpp
+mqtt.publish("mdu/vaxtkollen/jordfukt", String(procent).c_str());
+```
+`mdu/vaxtkollen/jordfukt` är en __adress__ för datan. Den kallas __topic__.
+#
+### 4. Webbsidan tar emot
+```js
+klient.subscribe('mdu/vaxtkollen/jordfukt');
+```
+Webbsidan lyssnar på __samma topic__.
+#
+### 5. Diagrammet får en ny punkt
+```js
+ch.data.datasets[0].data.push(v);   // lägg till värdet
+ch.update();                        // rita om
+```
+`push()` lägger till värdet. `update()` gör att det syns.
+#
+### Kom ihåg
+- Sensorn ger ett __tal__. ESP32 gör det till __procent__.
+- MQTT __skickar__. Webbsidan __lyssnar__.
+- `push()` + `update()` = ny punkt i diagrammet.
