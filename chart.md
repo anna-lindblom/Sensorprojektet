@@ -26,13 +26,13 @@ new Chart(document.getElementById('myChart'), {
 - `type` = vilket diagram
 - `labels` = texten under
 - `data` = värdena
-#
+
 ### Det här säger vi
 > 1. "För att rita ett diagram med Chart.js behöver man bara tre saker."
 > 2. "Först hämtar vi Chart.js från nätet med en rad i `head`."
 > 3. "Sedan behöver vi en canvas. Det är som ett tomt papper som diagrammet ritas på."
 > 4. "Till sist säger vi med JavaScript vad som ska ritas: vilket diagram, texten under och värdena."
-
+#
 ## HTML/CSS-kod
 Länkar till full kod:
 [HTML](dashboard/index.html) · [CSS](dashboard/css/style.css)
