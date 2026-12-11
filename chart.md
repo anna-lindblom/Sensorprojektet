@@ -1,19 +1,19 @@
 # Växtkollen lärdomar
 
 ## Det här behövs för Chart.js
-Tre saker behövs.
+Chart.js är ett verktyg som ritar diagram åt oss. Vi behöver inte rita linjer och punkter själva. För att det ska fungera behövs tre saker.
 #
 ### 1. Hämta Chart.js
 ```html
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 ```
-Hämtar Chart.js från nätet.
+Den här raden hämtar Chart.js från nätet. Det kallas __CDN__. Raden läggs i `<head>`, så att Chart.js finns innan diagrammet ska ritas.
 #
 ### 2. En yta att rita på
 ```html
 <canvas id="myChart"></canvas>
 ```
-Ett tomt papper för diagrammet.
+`<canvas>` är en tom yta på sidan, ungefär som ett tomt papper. Chart.js ritar diagrammet där. `id` är namnet, så att JavaScript hittar rätt canvas.
 #
 ### 3. Säg vad som ska ritas
 ```js
@@ -25,7 +25,10 @@ new Chart(document.getElementById('myChart'), {
   }
 });
 ```
-`type` = vilket diagram. `labels` = texten under. `data` = värdena.
+Här säger vi vad Chart.js ska rita.
+- `type` är vilket diagram, till exempel `bar` (stapel) eller `line` (linje).
+- `labels` är texten under diagrammet.
+- `data` är värdena som ska visas.
 
 ## HTML/CSS-kod
 Länkar till full kod:
@@ -120,6 +123,7 @@ Diagrammet visas gradvis istället för att dyka upp direkt.
 <img src="dashboard/bilder/hist.png" width="550" height="490">
 
 ## Från sensor till diagram
+Här visar vi hur ett mätvärde går från blomman till diagrammet på skärmen. Det sker i fem steg.
 ```
 Sensor → ESP32 → MQTT → Webbsida → Diagram
 ```
@@ -128,44 +132,50 @@ Sensor → ESP32 → MQTT → Webbsida → Diagram
 ```cpp
 int varde = analogRead(34);
 ```
-Ger ett tal, till exempel 1200.
+Sensorn sitter i jorden och mäter hur blöt den är. Den ger ett tal, till exempel 1200. Torr jord ger ett högt tal och blöt jord ger ett lågt tal.
 #
 ### 2. ESP32 gör om till procent
 ```cpp
 int procent = map(varde, 2900, 1040, 0, 100);
 ```
-2900 = torrt. 1040 = blött.
+Ett tal som 1200 säger inget för användaren. Därför gör ESP32 om det till procent med `map()`. Vi mätte själva att 2900 är torrt (0 %) och 1040 är blött (100 %).
 #
 ### 3. ESP32 skickar
 ```cpp
 mqtt.publish("mdu/vaxtkollen/jordfukt", String(procent).c_str());
 ```
-Skickar procenten över wifi.
+ESP32 skickar procenten över wifi med __MQTT__. Den skickar till en adress som heter __topic__. Vår topic är `mdu/vaxtkollen/jordfukt`.
 #
 ### 4. Webbsidan tar emot
 ```js
 klient.subscribe('mdu/vaxtkollen/jordfukt');
 ```
-Lyssnar på samma adress.
+Webbsidan lyssnar på samma topic. Varje gång ESP32 skickar ett värde, får webbsidan det direkt.
 #
 ### 5. Diagrammet får en ny punkt
 ```js
 ch.data.datasets[0].data.push(v);
 ch.update();
 ```
-`push` lägger till. `update` ritar om.
+Datan i diagrammet är en lista. `push` lägger till det nya värdet sist i listan. `update` ritar om diagrammet, så att den nya punkten syns.
 
 ## Vårt diagram
 ![Diagrammet i vår dashboard](node-red/bilder/dashboard-historik.jpg)
 
-Vi valde ett __linjediagram__, eftersom fukten ändras över tid.
+Det här är diagrammet i vår dashboard. Det visas när man trycker på __Visa historik__.
 
-- Linjen går ner när jorden torkar.
-- Röd linje = gränsen. Under den ska man vattna.
-- Användaren lär sig hur länge vattnet räcker.
+Vi valde ett __linjediagram__, eftersom fukten ändras över tid. En linje visar tydligt om något går upp eller ner.
+
+- __Den blå linjen__ är fukten. Den går ner när jorden torkar.
+- __Den röda streckade linjen__ är gränsen, 30 %. Under den ska man vattna.
+- Med diagrammet lär sig användaren __hur länge vattnet räcker__, till exempel en vecka.
 #
 ## Det vi ändrade efter feedback
+Vi fick feedback från Johan och ändrade två saker.
+
 | Feedback | Det vi gjorde |
 |---|---|
 | För mycket på skärmen | Diagrammet är dolt bakom __Visa historik__ |
 | Statusen såg ut som en knapp | Nu är det bara text med en färgad prick |
+
+Nu ser användaren det viktigaste först: __hur många dagar det är kvar__ till vattning.
