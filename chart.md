@@ -119,8 +119,6 @@ När användaren klickar på knappen så syns diagrammet.
 ```
 Diagrammet visas gradvis istället för att dyka upp direkt.
 
-<img src="dashboard/bilder/hist.png" width="550" height="490">
-
 ## Från sensor till diagram
 Här visar vi hur ett mätvärde går från blomman till diagrammet på skärmen. Det sker i fem steg.
 ```
