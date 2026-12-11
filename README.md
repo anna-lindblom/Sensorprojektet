@@ -13,7 +13,7 @@ Länkar: [Tidsplan](Tidsplan.md) · [Loggbok](log.md)
 
 ---
 
-## Status just nu (4 december)
+## Status just nu (11 december)
 
 | Del | Status |
 |---|---|
@@ -21,8 +21,8 @@ Länkar: [Tidsplan](Tidsplan.md) · [Loggbok](log.md)
 | Sensorn kopplad till ESP32 | Klart |
 | ESP32 skickar data med MQTT | Klart |
 | Dashboard i Node-RED med riktiga värden | Klart |
-| Mäta i krukan under flera dagar | Nästa steg |
-| Räkna ut hur snabbt jorden torkar | Nästa steg |
+| Mäta i krukan under flera dagar | Klart |
+| Räkna ut hur snabbt jorden torkar | Klart |
 
 ---
 
