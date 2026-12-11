@@ -87,7 +87,7 @@ body {
 ```
 Här ändras bakgrundens färg och typsnitt.
 
-Vi använde även CSS för att skapa en kortliknande behållare för dashboarden:
+Vi använde även CSS för att skapa ett kortliknande innehåll för dashboarden:
 ```CSS
 .kort {
     background: #ffffff;
