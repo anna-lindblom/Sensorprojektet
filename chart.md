@@ -108,7 +108,6 @@ CSS används också för att skapa en mjuk animation när användaren visar elle
  transition: max-height 0.6s ease, opacity 0.6s ease;
 }
 ```
-Diagrammet är från början dolt men efter en musklick blir den synlig.
 
 När användaren klickar på knappen så syns diagrammet.
 
