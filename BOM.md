@@ -8,7 +8,7 @@
 ## Mikroprocessor
 __ESP32__
 
-[Mikroprocessor](dashboard/bilder/mikrop.jpeg)
+![Mikroprocessor](dashboard/bilder/mikrop.jpeg)
 
 ## Växt
 Garderobsblomma
