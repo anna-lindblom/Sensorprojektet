@@ -268,3 +268,11 @@ Kollade vilka delar man behöver för en behållare för att skydda sensorn.
 Presenterade vår chart.md
 
 Fick lite feedback
+
+## 14 december 2026
+
+Beställde in material
+
+Byggde vårt skydd för sensorn
+
+Jobbade med presentationen som är på torsdag
