@@ -1,9 +1,12 @@
 # Allt material som vi använde för projektet
 
-### Sensor
+## Sensor
 
-### Mikroprocessor
+## Mikroprocessor
+__ESP8266__
 
-### Växt
+## Växt
+Garderobsblomma
 
-### 
+## Diverse material
+Kablar
