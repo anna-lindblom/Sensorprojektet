@@ -27,3 +27,5 @@ Kablar som ansluter mikrokontrollen och sensorn:
 [Mikro USB](https://www.clasohlson.com/se/USB--kabel-USB-A-till-Micro-USB-Clas-Ohlson/p/39-2045)
 
 [Strömadapter](https://www.clasohlson.com/se/Snabbladdare-USB-A,-18-W/p/39-5181)
+
+[Container](https://www.clasohlson.com/se/Symmetry-forvaringsburk-plast/p/44-1740-5)
