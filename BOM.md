@@ -3,7 +3,7 @@
 ## Sensor
 
 ## Mikroprocessor
-__ESP8266__
+__ESP32__
 
 ## Växt
 Garderobsblomma
