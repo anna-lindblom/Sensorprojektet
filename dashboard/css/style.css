@@ -1,101 +1,210 @@
 /* Stil för Växtkollen-dashboarden */
 
+
+/* Bestämmer hur hela webbsidan ska se ut */
 body {
-  margin: 0;
-  padding: 2rem;
-  background: #f1efe8;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #2c2c2a;
+ margin: 0; /* Tar bort utrymmet utanför sidan */
+ padding: 2rem; /* Skapar utrymme innanför sidans kanter */
+ background: #f1efe8; /* Ger sidan en ljus beige bakgrund */
+ font-family: system-ui, -apple-system, "Segoe UI", sans-serif; /* Bestämmer textens typsnitt */
+ color: #2c2c2a; /* Bestämmer textens färg */
 }
+
+/* ==========================================
+   SIDANS LAYOUT
+   ========================================== */
+
+/* Bestämmer hur brett innehållet får vara */
 .ram {
-  max-width: 760px;
-  margin: 0 auto;
+ max-width: 760px; /* Innehållet får vara högst 760 pixlar brett */
+ margin: 0 auto; /* Centrerar innehållet på sidan */
 }
+
+/* Skapar ett vitt kort där informationen visas */
 .kort {
-  background: #ffffff;
-  border: 1px solid #e1e0d9;
-  border-radius: 12px;
-  padding: 1.25rem;
+ background: #ffffff; /* Vit bakgrund */
+ border: 1px solid #e1e0d9; /* Tunn grå kant runt kortet */
+ border-radius: 12px; /* Gör hörnen rundade */
+ padding: 1.25rem; /* Skapar utrymme mellan innehållet och kortets kanter */
 }
+
+/* ==========================================
+   RUBRIKER OCH TEXT
+   ========================================== */
+
+/* Placerar rubriker och annan information överst */
 .topp {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: .5rem;
+ display: flex; /* Placerar elementen bredvid varandra */
+ justify-content: space-between; /* Skapar mellanrum mellan elementen */
+ align-items: baseline; /* Justerar texten längs samma baslinje */
+ margin-bottom: .5rem; /* Skapar lite utrymme under rubrikerna */
 }
-.titel { font-size: 20px; font-weight: 600; }
-.liten { font-size: 13px; color: #6b6a65; }
+
+/* Bestämmer hur huvudrubriken ska se ut */
+.titel {
+ font-size: 20px; /* Textstorlek */
+ font-weight: 600; /* Gör texten lite tjockare */
+}
+
+/* Används för mindre informationstext */
+.liten {
+ font-size: 13px; /* Mindre textstorlek */
+ color: #6b6a65; /* Grå textfärg */
+}
+
+/* ==========================================
+   PLACERING AV INFORMATION
+   ========================================== */
+
+/* Delar upp innehållet i två kolumner */
 .rad {
-  display: grid;
-  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
-  gap: 24px;
-  align-items: center;
+ display: grid; /* Använder CSS Grid för att skapa kolumner */
+ grid-template-columns: minmax(0, 280px) minmax(0, 1fr); /* Första kolumnen är högst 280px, andra använder resterande utrymme */
+ gap: 24px; /* Avstånd mellan kolumnerna */
+ align-items: center; /* Centrerar innehållet vertikalt */
 }
+
+/* Skapar en mindre ruta för information */
 .ruta {
-  background: #f6f5f1;
-  border-radius: 8px;
-  padding: 14px 16px;
-  max-width: 300px;
+ background: #f6f5f1; /* Ljus bakgrund */
+ border-radius: 8px; /* Rundade hörn */
+ padding: 14px 16px; /* Utrymme inuti rutan */
+ max-width: 300px; /* Rutan får vara högst 300px bred */
 }
-.ruta-rubrik { font-size: 15px; color: #6b6a65; margin-bottom: 6px; }
-#kvar { font-size: 64px; line-height: 1; font-weight: 500; }
-#kvartxt { font-size: 14px; color: #6b6a65; margin-top: 6px; }
+
+/* Rubriken som visas inuti informationsrutan */
+.ruta-rubrik {
+ font-size: 15px; /* Textstorlek */
+ color: #6b6a65; /* Grå textfärg */
+ margin-bottom: 6px; /* Mellanrum under rubriken */
+}
+
+/* ==========================================
+   VISNING AV FUKTNIVÅ
+   ========================================== */
+
+/* Bestämmer hur det stora värdet ska visas */
+#kvar {
+ font-size: 64px; /* Visar värdet med stora siffror */
+ line-height: 1; /* Bestämmer radens höjd */
+ font-weight: 500; /* Gör siffrorna lite tjockare */
+}
+
+/* Förklarande text under det stora värdet */
+#kvartxt {
+ font-size: 14px; /* Textstorlek */
+ color: #6b6a65; /* Grå textfärg */
+ margin-top: 6px; /* Mellanrum ovanför texten */
+}
+
+/* ==========================================
+   VÄXTENS STATUS
+   ========================================== */
+
+/* Bestämmer hur växtens status ska visas */
 #status {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 18px;
-  font-size: 22px;
-  font-weight: 500;
+ display: flex; /* Placerar statuspricken och texten bredvid varandra */
+ align-items: center; /* Centrerar dem vertikalt */
+ gap: 10px; /* Mellanrum mellan pricken och texten */
+ margin-top: 18px; /* Avstånd ovanför statusen */
+ font-size: 22px; /* Textstorlek */
+ font-weight: 500; /* Gör texten lite tjockare */
 }
+
+/* Skapar den lilla runda statuspricken */
 #prick {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  flex-shrink: 0;
+ width: 14px; /* Prickens bredd */
+ height: 14px; /* Prickens höjd */
+ border-radius: 50%; /* Gör pricken helt rund */
+ flex-shrink: 0; /* Förhindrar att pricken blir mindre */
 }
+
+/* ==========================================
+   KNAPP FÖR ATT VISA DIAGRAMMET
+   ========================================== */
+
+/* Bestämmer hur knappen ska se ut */
 #visa {
-  margin-top: 16px;
-  padding: 8px 14px;
-  border: 1px solid #e1e0d9;
-  border-radius: 8px;
-  background: #f6f5f1;
-  color: #2c2c2a;
-  font-size: 14px;
-  cursor: pointer;
+ margin-top: 16px; /* Mellanrum ovanför knappen */
+ padding: 8px 14px; /* Utrymme inuti knappen */
+ border: 1px solid #e1e0d9; /* Tunn kant runt knappen */
+ border-radius: 8px; /* Rundade hörn */
+ background: #f6f5f1; /* Ljus bakgrund */
+ color: #2c2c2a; /* Textfärg */
+ font-size: 14px; /* Textstorlek */
+ cursor: pointer; /* Visar en hand när musen är över knappen */
 }
-#visa:hover { background: #ecebe5; }
-/* diagrammet är dolt tills man trycker på knappen */
+
+/* Ändrar knappens färg när muspekaren är över den */
+#visa:hover {
+ background: #ecebe5; /* Gör bakgrunden lite mörkare */
+}
+
+/* ==========================================
+   VISA OCH DÖLJA DIAGRAMMET
+   ========================================== */
+
+/* Diagrammet är dolt från början */
 #glid {
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: max-height 0.6s ease, opacity 0.6s ease;
+ max-height: 0; /* Gör att diagrammets område inte tar någon höjd */
+ overflow: hidden; /* Döljer innehåll som hamnar utanför området */
+ opacity: 0; /* Gör diagrammet osynligt */
+ transition: max-height 0.6s ease, opacity 0.6s ease; /* Skapar en mjuk animation */
 }
+
+/* Visar diagrammet när klassen "oppen" läggs till */
 #glid.oppen {
-  max-height: 600px;
-  opacity: 1;
+ max-height: 600px; /* Tillåter diagrammet att öppnas till högst 600px */
+ opacity: 1; /* Gör diagrammet synligt */
 }
+
+/* ==========================================
+   AVDELARE MELLAN INNEHÅLL
+   ========================================== */
+
+/* Skapar en tunn linje som delar upp information */
 .linje {
-  border-top: 1px solid #e1e0d9;
-  margin-top: 1rem;
-  padding-top: .75rem;
+ border-top: 1px solid #e1e0d9; /* Skapar en tunn linje överst */
+ margin-top: 1rem; /* Mellanrum ovanför linjen */
+ padding-top: .75rem; /* Mellanrum mellan linjen och innehållet under */
 }
+
+/* ==========================================
+   FÖRKLARING TILL DIAGRAMMET
+   ========================================== */
+
+/* Bestämmer hur diagrammets förklaringar placeras */
 .forklaring {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin: 6px 0;
-  font-size: 12px;
-  color: #6b6a65;
+ display: flex; /* Placerar förklaringarna bredvid varandra */
+ flex-wrap: wrap; /* Flyttar ner innehåll om det inte får plats */
+ gap: 16px; /* Mellanrum mellan förklaringarna */
+ margin: 6px 0; /* Mellanrum ovanför och under */
+ font-size: 12px; /* Liten textstorlek */
+ color: #6b6a65; /* Grå textfärg */
 }
-.forklaring span { display: flex; align-items: center; gap: 4px; }
+
+/* Placerar symboler och text bredvid varandra */
+.forklaring span {
+ display: flex; /* Placerar innehållet i en rad */
+ align-items: center; /* Centrerar innehållet vertikalt */
+ gap: 4px; /* Litet mellanrum mellan symbol och text */
+}
+
+/* ==========================================
+   REGLAGE FÖR DIAGRAMMET
+   ========================================== */
+
+/* Bestämmer hur reglaget ska placeras */
 .reglage {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 1rem;
-  font-size: 13px;
-  color: #6b6a65;
+ display: flex; /* Placerar reglaget och texten bredvid varandra */
+ align-items: center; /* Centrerar innehållet vertikalt */
+ gap: 12px; /* Mellanrum mellan elementen */
+ margin-top: 1rem; /* Mellanrum ovanför reglaget */
+ font-size: 13px; /* Textstorlek */
+ color: #6b6a65; /* Grå textfärg */
 }
-.reglage input { flex: 1; }
+
+/* Bestämmer hur mycket utrymme reglaget ska använda */
+.reglage input {
+ flex: 1; /* Låter reglaget använda tillgängligt utrymme */
+}
