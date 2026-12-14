@@ -51,3 +51,5 @@ Vi kommer här att presentera slutresultatet av vårat grupprojekt, Växtkollen.
 ## Så gjorde vi - steg för steg
 
 ## Bill of materials
+[Finns att se här](BOM.md)
+
