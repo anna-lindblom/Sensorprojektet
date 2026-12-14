@@ -18,9 +18,9 @@ Kablar:
 
 | Färg | Funktion | Förklaring |
 |---|---|---|
-| 🔴 Röd | VCC (+) | Ger sensorn ström, vanligtvis 3,3 V eller 5 V. |
-| ⚫ Svart | GND (-) | Jord, fungerar som strömmens returväg. |
-| 🟡 Gul | Signal | Skickar information från sensorn till mikroprocessorn. |
+| 🔴 Röd | Ger sensorn ström, vanligtvis 3,3 V eller 5 V. |
+| ⚫ Svart | Jord, fungerar som strömmens returväg. |
+| 🟡 Gul | Skickar information från sensorn till mikroprocessorn. |
 
 [Mikro USB](https://www.clasohlson.com/se/p/39-2044)
 
