@@ -24,6 +24,6 @@ Kablar som ansluter mikrokontrollen och sensorn:
 | ⚫ Svart | Jord, fungerar som strömmens returväg. |
 | 🟡 Gul | Skickar information från sensorn till mikroprocessorn. |
 
-[Mikro USB]((https://www.clasohlson.com/se/USB--kabel-USB-A-till-Micro-USB-Clas-Ohlson/p/39-2045)
+[Mikro USB](https://www.clasohlson.com/se/USB--kabel-USB-A-till-Micro-USB-Clas-Ohlson/p/39-2045)
 
 [Strömadapter](https://www.clasohlson.com/se/Snabbladdare-USB-A,-18-W/p/39-5181)
