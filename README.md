@@ -48,4 +48,6 @@ Vi kommer här att presentera slutresultatet av vårat grupprojekt, Växtkollen.
 - En sorts växt, garderobsblomma
 - Samma vattenmängd varje gång
 
+## Så gjorde vi - steg för steg
+
 ## Bill of materials
