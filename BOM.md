@@ -13,6 +13,8 @@ __ESP32__
 ## Växt
 Garderobsblomma
 
+<img src="dashboard/bilder/aktakruk.jpeg" width="300">
+
 ## Diverse material
 Kablar:
 
