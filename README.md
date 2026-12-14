@@ -8,11 +8,17 @@ Vi kommer här att presentera slutresultatet av vårat grupprojekt, Växtkollen.
 - Avgränsningar
 
 ## Analys av användare och kontext
-### Användare och kontext
+### Användare
+- Har krukväxter hemma men kan inte så mycket om växter
+- Vet att växten behöver vatten men glömmer att vattna
+- Vet inte hur mycket eller hur ofta
+- Använder hellre mobilen, eftersom den är mer lättillgänglig
 
-Vår användare har krukväxter hemma men kan inte så mycket om växter. Hen vet att blomman behöver vatten, men glömmer bort att vattna och vet inte riktigt hur mycket eller hur ofta. Hen använder hellre mobilen än datorn. [ Så vet vi det ... ]
-
-Blomman står i fönstret hemma och användaren går förbi den flera gånger om dagen. Ändå syns det inte på blomman när jorden börjar bli torr, det märks först när det redan är för sent. [ Därför tittar hen i mobilen ... ]
+### Kontext
+- Växten står i fönstret hemma
+- Användaren går förbi den varje dag
+- Det syns inte när jorden börjar bli torr
+- Det märks först när växten redan har vissnat
 
 ### Designanpassning
 
@@ -39,7 +45,6 @@ Blomman står i fönstret hemma och användaren går förbi den flera gånger om
 - Komma ihåg att vattna, dashboarden fortsätter påminna
 
 ### Avgränsningar
-
 - En sorts växt, garderobsblomma
 - Samma vattenmängd varje gång
 
