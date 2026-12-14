@@ -16,7 +16,7 @@ Garderobsblomma
 <img src="dashboard/bilder/aktakruk.jpeg" width="300">
 
 ## Diverse material
-Kablar:
+Kablar som ansluter mikrokontrollen och sensorn:
 
 | Färg | Förklaring |
 |---|---|
