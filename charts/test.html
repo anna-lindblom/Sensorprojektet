@@ -1,1 +1,345 @@
+<!DOCTYPE html>
+<html lang="sv">
 
+<head>
+    <!-- Innehåller information om hemsidan som inte visas direkt på sidan -->
+    <meta charset="UTF-8">
+    <!-- Gör att svenska bokstäver som å, ä och ö visas korrekt -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Anpassar hemsidan efter skärmens storlek -->
+    <title>Växtkollen live</title>
+    <!-- Bestämmer namnet som visas i webbläsarens flik -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Kopplar HTML-filen till CSS-filen som bestämmer utseendet -->
+</head>
+
+<body>
+    <!-- Här börjar innehållet som visas på hemsidan -->
+    <div class="ram">
+        <!-- Skapar en ram runt hemsidans innehåll -->
+        <div class="kort">
+            <!-- Skapar ett kort som innehåller växtinformationen -->
+            <div class="topp">
+                <!-- Skapar den översta delen av kortet -->
+                <span class="titel">Växtkollen</span>
+                <!-- Visar hemsidans titel -->
+                <span class="liten">Garderobsblomma</span>
+                <!-- Visar vilken växt som övervakas -->
+            </div>
+            <div class="rad">
+                <!-- Placerar växten och informationen bredvid varandra -->
+                <!-- Blomkrukan -->
+                <svg viewBox="0 0 240 240" width="100%">
+                    <!-- Skapar en rityta där växten och blomkrukan visas -->
+                    <g id="plant" transform="translate(120,128)"></g>
+                    <!-- Här ritar JavaScript växtens stjälkar och blad -->
+                    <polygon points="70,130 170,130 162,232 78,232" fill="#2C2C2A" />
+                    <!-- Ritar blomkrukans form med hjälp av punkter -->
+                    <rect x="66" y="124" width="108" height="10" rx="3" fill="#1F1F1D" />
+                    <!-- Ritar blomkrukans övre kant som en rektangel -->
+                    <clipPath id="jc">
+                        <polygon points="77,140 163,140 156,224 84,224" />
+                    </clipPath>
+                    <!-- Bestämmer vilket område fuktigheten får visas inom -->
+                    <polygon id="jord" points="77,140 163,140 156,224 84,224" fill="#8B6A42" />
+                    <!-- Ritar jorden inuti blomkrukan -->
+                    <g clip-path="url(#jc)">
+                        <!-- Ser till att fuktigheten bara visas innanför jordens område -->
+                        <rect id="fukt" x="70" y="180" width="100" height="60" fill="#378ADD" opacity="0.35" />
+                        <!-- Ritar ett blått område som visar jordens fuktighetsnivå -->
+                    </g>
+                    <text id="proc" x="120" y="190" text-anchor="middle" fill="#ffffff" font-size="20"
+                        font-weight="500">-- %</text>
+                    <!-- Visar jordfuktigheten i procent mitt på blomkrukan -->
+                </svg>
+                <!-- Dagar kvar -->
+                <div>
+                    <!-- Innehåller information om när växten behöver vattnas -->
+                    <div class="ruta">
+                        <!-- Skapar en ruta för information om vattning -->
+                        <div class="ruta-rubrik">Dagar kvar till vattning</div>
+                        <!-- Visar rubriken för vattningsinformationen -->
+                        <div id="kvar">--</div>
+                        <!-- Visar hur många dagar det är kvar till vattning -->
+                        <div id="kvartxt">Väntar på data från sensorn...</div>
+                        <!-- Visar ett meddelande om när växten behöver vatten -->
+                    </div>
+                    <div id="status"><span id="prick"></span><span id="statustext"></span></div>
+                    <!-- Visar växtens status med en färgad prick och en text -->
+                </div>
+            </div>
+            <!-- Knappen visar diagrammet -->
+            <button id="visa">Visa historik ▼</button>
+            <!-- Skapar en knapp som visar eller döljer historiken -->
+            <!-- Diagrammet glider ner när man trycker -->
+            <div id="glid">
+                <!-- Innehåller diagrammet som kan visas eller döljas -->
+                <div class="linje">
+                    <!-- Skapar området där diagrammet placeras -->
+                    <div class="topp">
+                        <!-- Innehåller diagrammets rubrik och senaste mätning -->
+                        <span style="font-size:15px;font-weight:500">Senaste mätningarna</span>
+                        <!-- Visar diagrammets rubrik -->
+                        <span class="liten" id="senast">Ingen data än</span>
+                        <!-- Visar tidpunkten för den senaste mätningen -->
+                    </div>
+                    <div class="forklaring">
+                        <!-- Förklarar vad de olika linjerna i diagrammet betyder -->
+                        <span><span style="width:14px;height:2px;background:#2a78d6"></span>Jordfukt</span>
+                        <!-- Visar att den blå linjen representerar jordfuktigheten -->
+                        <span><span style="width:14px;border-top:2px dashed #d03b3b"></span>Dags att vattna (30
+                            %)</span>
+                        <!-- Visar att den röda streckade linjen markerar gränsen för vattning -->
+                    </div>
+                    <div style="position:relative;height:220px"><canvas id="hist"></canvas></div>
+                    <!-- Skapar en yta där JavaScript ritar diagrammet -->
+                    <div class="liten" style="margin-top:6px">Dagar kvar är en uppskattning. Vi räknar med att jorden
+                        torkar cirka 9 % per dag.</div>
+                    <!-- Förklarar hur antalet dagar till vattning uppskattas -->
+                </div>
+            </div>
+        </div>
+        <div class="liten" style="margin-top:10px" id="anslutning">Kopplar till MQTT...</div>
+        <!-- Visar om hemsidan har kontakt med MQTT -->
+    </div>
+
+    <!-- Hämtar biblioteket Chart.js som används för att skapa diagram -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Hämtar MQTT-biblioteket som används för att ta emot sensordata -->
+    <script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
+
+    <!-- Här börjar JavaScript-koden som gör hemsidan interaktiv -->
+    <script>
+
+        // Samma broker och topic som ESP32 skickar till
+        // Anger vilken MQTT-server hemsidan ska ansluta till
+        const BROKER = 'wss://test.mosquitto.org:8081';
+
+        // Anger vilken MQTT-topic hemsidan ska lyssna på
+        const TOPIC = 'mdu/vaxtkollen/jordfukt';
+
+        // Anger gränsen för när växten behöver vattnas
+        const GRANS = 30; // under 30 % ska man vattna
+
+        // Anger hur mycket jordfuktigheten uppskattas minska per dag
+        const TORKAR_PER_DAG = 9; // ungefär hur många % jorden torkar per dag
+
+        // Begränsar hur många mätningar som visas i diagrammet
+        const MAX_PUNKTER = 30; // hur många mätningar diagrammet visar
+
+        // Blandar två färger. t = 0 ger färg a, t = 1 ger färg b
+        // Funktionen används för att ändra växtens färg beroende på jordfuktigheten
+        function mix(a, b, t) {
+            // Omvandlar färgerna till värden som JavaScript kan räkna med
+            const p = x => [1, 3, 5].map(i => parseInt(x.substr(i, 2), 16));
+            // Hämtar färgvärdena från de två färgerna
+            const A = p(a), B = p(b);
+            // Blandar färgerna och skickar tillbaka den nya färgen
+            return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')';
+        }
+
+        // Ritar garderobsblomman. t = hur fuktig jorden är (0 till 1)
+        // Bestämmer stjälkarnas vinklar och längder
+        const stems = [{ a: -38, L: 62 }, { a: -18, L: 84 }, { a: -4, L: 104 }, { a: 10, L: 92 }, { a: 26, L: 76 }, { a: 42, L: 58 }];
+
+        // Bestämmer bladens form med hjälp av en SVG-path
+        const LEAF = 'M0 0 Q9 -5.5 18 0 Q9 5.5 0 0';
+
+        // Funktionen ritar växten utifrån hur fuktig jorden är
+        function drawPlant(t) {
+            // Bestämmer bladens färg beroende på fuktigheten
+            const leafCol = mix('#B08A3A', '#2F4F2A', Math.min(1, t * 1.5));
+            // Bestämmer en ljusare färg som ger variation mellan bladen
+            const shine = mix('#C9A85A', '#4E7445', Math.min(1, t * 1.5));
+            // Bestämmer stjälkarnas färg beroende på fuktigheten
+            const stemCol = mix('#8A7A3A', '#3F5E30', Math.min(1, t * 1.5));
+            // Bestämmer bladens lutning beroende på fuktigheten
+            const la = -25 + 70 * t;
+            // Skapar en tom variabel där växtens SVG-kod samlas
+            let h = '';
+            // Går igenom varje stjälk och ritar den
+            stems.forEach((s, k) => {
+                // Kontrollerar åt vilket håll stjälken lutar
+                const sg = s.a === 0 ? 1 : Math.sign(s.a);
+                // Beräknar stjälkens vinkel beroende på jordfuktigheten
+                const ang = s.a + sg * (1 - t) * 38;
+                // Skapar en grupp som roterar stjälken
+                h += '<g transform="rotate(' + ang + ')">';
+                // Ritar själva stjälken som en linje
+                h += '<line x1="0" y1="0" x2="0" y2="' + (-s.L) + '" stroke="' + stemCol + '" stroke-width="3" stroke-linecap="round"/>';
+                // Upprepar ritningen av blad längs stjälken
+                for (let y = 16; y < s.L - 4; y += 11) {
+                    // Växlar mellan två bladfärger för att skapa variation
+                    const f = (k + y) % 2 ? leafCol : shine;
+                    // Ritar ett blad på ena sidan av stjälken
+                    h += '<path d="' + LEAF + '" fill="' + f + '" transform="translate(1,' + (-y) + ') rotate(' + (-la) + ')"/>';
+                    // Ritar ett blad på andra sidan av stjälken
+                    h += '<path d="' + LEAF + '" fill="' + f + '" transform="translate(-1,' + (-y) + ') scale(-1,1) rotate(' + (-la) + ')"/>';
+                }
+                // Ritar ett blad längst upp på stjälken
+                h += '<path d="' + LEAF + '" fill="' + leafCol + '" transform="translate(0,' + (-s.L + 2) + ') rotate(-90)"/>';
+                // Avslutar gruppen för den aktuella stjälken
+                h += '</g>';
+            });
+            // Lägger in den färdiga växten i HTML-elementet med id plant
+            document.getElementById('plant').innerHTML = h;
+        }
+
+        // Diagrammet
+        // Skapar ett diagram med hjälp av biblioteket Chart.js
+        const ch = new Chart(document.getElementById('hist'), {
+            // Anger att diagrammet ska vara ett linjediagram
+            type: 'line',
+            // Här bestäms vilken information diagrammet ska innehålla
+            data: {
+                // Innehåller tidpunkterna som visas längs diagrammets nederkant
+                labels: [],
+                // Innehåller diagrammets två linjer
+                datasets: [
+                    // Den blå linjen visar jordfuktighetens förändring
+                    {
+                        data: [], borderColor: '#2a78d6', backgroundColor: 'rgba(42,120,214,.1)', fill: true,
+                        borderWidth: 2, tension: 0.2, pointRadius: 3, pointBackgroundColor: '#2a78d6'
+                    },
+                    // Den röda streckade linjen visar gränsen för när växten behöver vattnas
+                    { data: [], borderColor: '#d03b3b', borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0, fill: false }
+                ]
+            },
+            // Här bestäms hur diagrammet ska visas
+            options: {
+                // Gör att diagrammet anpassar sig efter skärmens storlek
+                responsive: true,
+                // Gör att diagrammet kan fylla den höjd som har bestämts i HTML
+                maintainAspectRatio: false,
+                // Stänger av animationer när diagrammet uppdateras
+                animation: false,
+                // Döljer Chart.js automatiska förklaring eftersom en egen finns i HTML
+                plugins: { legend: { display: false } },
+                // Bestämmer hur diagrammets axlar ska se ut
+                scales: {
+                    // Y-axeln visar jordfuktigheten mellan 0 och 100 procent
+                    y: { min: 0, max: 100, ticks: { color: '#898781', callback: v => v + ' %' }, grid: { color: '#e1e0d9' } },
+                    // X-axeln visar tidpunkterna för mätningarna
+                    x: { ticks: { color: '#898781', maxTicksLimit: 6 }, grid: { display: false } }
+                }
+            }
+        });
+
+        // Uppdaterar hela sidan med ett nytt värde
+        // Funktionen tar emot jordfuktigheten från sensorn
+        function visa(v) {
+            // Omvandlar procentvärdet till ett tal mellan 0 och 1
+            const t = v / 100;
+            // Uppdaterar växtens utseende efter jordfuktigheten
+            drawPlant(t);
+            // Ändrar jordens färg beroende på hur fuktig den är
+            document.getElementById('jord').setAttribute('fill', mix('#D8BC8A', '#4A2F17', t));
+            // Ändrar det blå fuktområdets position i blomkrukan
+            document.getElementById('fukt').setAttribute('y', 224 - 84 * t);
+            // Visar det aktuella fuktvärdet i procent
+            document.getElementById('proc').textContent = v + ' %';
+            // Beräknar hur många dagar det uppskattas vara kvar till vattning
+            const kvar = v < GRANS ? 0 : Math.ceil((v - GRANS) / TORKAR_PER_DAG);
+            // Hämtar HTML-elementet där antalet dagar ska visas
+            const kv = document.getElementById('kvar');
+            // Visar antingen antalet dagar eller texten Idag
+            kv.textContent = kvar === 0 ? 'Idag' : kvar;
+            // Ändrar textens färg beroende på hur snart växten behöver vatten
+            kv.style.color = kvar === 0 ? '#c0392b' : (kvar <= 2 ? '#b9770e' : '#2c2c2a');
+            // Visar ett meddelande om när växten ska vattnas
+            document.getElementById('kvartxt').textContent =
+                kvar === 0 ? 'Ge 2 dl vatten nu' : (kvar === 1 ? 'Vattna i morgon' : 'Vattna om ' + kvar + ' dagar');
+            // Skapar variabler för växtens status och statusfärg
+            let text, farg;
+            // Om jordfuktigheten är under 30 procent behöver växten vattnas
+            if (v < 30) { text = 'Dags att vattna'; farg = '#a32d22'; }
+            // Om jordfuktigheten är mellan 30 och 59 procent närmar sig vattning
+            else if (v < 60) { text = 'Snart dags att vattna'; farg = '#8a5a0b'; }
+            // Om jordfuktigheten är minst 60 procent visas att jorden är lagom fuktig
+            else { text = 'Lagom fuktigt'; farg = '#3b6d11'; }
+            // Uppdaterar statustexten på hemsidan
+            document.getElementById('statustext').textContent = text;
+            // Ändrar statusens textfärg
+            document.getElementById('status').style.color = farg;
+            // Ändrar färgen på statuspricken
+            document.getElementById('prick').style.background = farg;
+            // Hämtar aktuell tid och visar den i svenskt format
+            const tid = new Date().toLocaleTimeString('sv-SE');
+            // Visar när den senaste mätningen gjordes
+            document.getElementById('senast').textContent = 'Senast: ' + tid;
+            // Lägger till mätningens tidpunkt i diagrammet
+            ch.data.labels.push(tid);
+            // Lägger till det nya jordfuktighetsvärdet i den blå linjen
+            ch.data.datasets[0].data.push(v);
+            // Lägger till gränsvärdet 30 procent i den röda linjen
+            ch.data.datasets[1].data.push(GRANS);
+            // Kontrollerar om diagrammet innehåller fler än 30 mätningar
+            if (ch.data.labels.length > MAX_PUNKTER) {
+                // Tar bort den äldsta tidpunkten
+                ch.data.labels.shift();
+                // Tar bort de äldsta värdena från båda linjerna
+                ch.data.datasets.forEach(d => d.data.shift());
+            }
+            // Uppdaterar diagrammet så att den senaste mätningen visas
+            ch.update();
+        }
+
+        // Ritar växten med en startfuktighet på 60 procent innan sensordata kommer
+        drawPlant(0.6);
+
+        // Kopplar till MQTT och lyssnar på sensorn
+        // Skapar en anslutning till MQTT-servern
+        const klient = mqtt.connect(BROKER);
+
+        // Hämtar HTML-elementet som visar anslutningens status
+        const info = document.getElementById('anslutning');
+
+        // Körs när hemsidan lyckas ansluta till MQTT-servern
+        klient.on('connect', () => {
+            // Visar att anslutningen fungerar och vilken topic som används
+            info.textContent = 'Kopplad till MQTT. Lyssnar på ' + TOPIC;
+            // Börjar lyssna på sensorns mätvärden
+            klient.subscribe(TOPIC);
+        });
+
+        // Körs varje gång ett nytt MQTT-meddelande tas emot
+        klient.on('message', (topic, meddelande) => {
+            // Omvandlar meddelandet från sensorn till ett heltal
+            const v = parseInt(meddelande.toString());
+            // Kontrollerar att värdet är ett tal mellan 0 och 100 innan sidan uppdateras
+            if (!isNaN(v)) visa(Math.max(0, Math.min(100, v)));
+        });
+
+        // Visar ett felmeddelande om MQTT-anslutningen får ett fel
+        klient.on('error', () => { info.textContent = 'Kunde inte koppla till MQTT.'; });
+
+        // Visar ett meddelande om kontakten med MQTT försvinner
+        klient.on('offline', () => { info.textContent = 'Tappade kontakten med MQTT. Försöker igen...'; });
+
+        // knappen som visar och döljer diagrammet
+        // Hämtar knappen från HTML med hjälp av dess id
+        const knapp = document.getElementById('visa');
+
+        // Lyssnar efter att användaren klickar på knappen
+        knapp.addEventListener('click', function () {
+            // Hämtar HTML-elementet som innehåller diagrammet
+            const glid = document.getElementById('glid');
+            // Lägger till eller tar bort CSS-klassen oppen
+            glid.classList.toggle('oppen');
+            // Kontrollerar om diagrammet är öppet
+            if (glid.classList.contains('oppen')) {
+                // Ändrar knappens text till Dölj historik
+                knapp.textContent = 'Dölj historik ▲';
+            } else {
+                // Ändrar knappens text till Visa historik
+                knapp.textContent = 'Visa historik ▼';
+            }
+        });
+    </script>
+    <!-- Här avslutas JavaScript-koden -->
+</body>
+<!-- Här avslutas hemsidans synliga innehåll -->
+
+</html>
+<!-- Här avslutas HTML-dokumentet -->
