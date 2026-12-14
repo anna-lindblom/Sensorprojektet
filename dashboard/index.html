@@ -1,179 +1,437 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Växtkollen</title>
-<link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Växtkollen</title>
+
+    <!-- Kopplar HTML till CSS-filen -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Laddar Chart.js som används för diagrammet -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
+
+<!-- Huvudområdet för Växtkollen -->
 <div class="ram">
-  <div class="kort">
-    <div class="topp">
-      <span class="titel">Växtkollen</span>
-      <span class="liten">Garderobsblomma</span>
-    </div>
+    <div class="kort">
 
-    <div class="rad">
-      <!-- Blomkrukan -->
-      <svg viewBox="0 0 240 240" width="100%">
-        <g id="plant" transform="translate(120,128)"></g>
-        <polygon points="70,130 170,130 162,232 78,232" fill="#2C2C2A"/>
-        <rect x="66" y="124" width="108" height="10" rx="3" fill="#1F1F1D"/>
-        <clipPath id="jc"><polygon points="77,140 163,140 156,224 84,224"/></clipPath>
-        <polygon id="jord" points="77,140 163,140 156,224 84,224" fill="#8B6A42"/>
-        <g clip-path="url(#jc)">
-          <rect id="fukt" x="70" y="180" width="100" height="60" fill="#378ADD" opacity="0.35"/>
-        </g>
-        <text id="proc" x="120" y="190" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="500">85 %</text>
-      </svg>
-
-      <!-- Dagar kvar -->
-      <div>
-        <div class="ruta">
-          <div class="ruta-rubrik">Dagar kvar till vattning</div>
-          <div id="kvar">7</div>
-          <div id="kvartxt"></div>
+        <!-- Sidans rubrik -->
+        <div class="topp">
+            <span class="titel">Växtkollen</span>
+            <span class="liten">Garderobsblomma</span>
         </div>
-        <div id="status"><span id="prick"></span><span id="statustext"></span></div>
-      </div>
-    </div>
 
-    <!-- Knappen visar diagrammet -->
-    <button id="visa">Visa historik ▼</button>
+        <div class="rad">
 
-    <!-- Diagrammet glider ner när man trycker -->
-    <div id="glid">
-    <div class="linje">
-      <div class="topp">
-        <span style="font-size:15px;font-weight:500">Sedan senaste vattning</span>
-        <span class="liten">7 dagar</span>
-      </div>
-      <div class="forklaring">
-        <span><span style="width:14px;height:2px;background:#2a78d6"></span>Jordfukt</span>
-        <span><span style="width:14px;border-top:2px dashed #d03b3b"></span>Dags att vattna (30 %)</span>
-        <span><span style="width:8px;height:8px;border-radius:50%;background:#eb6834"></span>Idag</span>
-      </div>
-      <div style="position:relative;height:220px"><canvas id="hist"></canvas></div>
-      <div class="liten" style="margin-top:6px">2 dl vatten räcker i ungefär 6 dagar. Jorden torkar cirka 9 % per dag.</div>
-    </div>
-    </div>
-  </div>
+            <!-- SVG används för att rita växten och blomkrukan -->
+            <svg viewBox="0 0 240 240" width="100%">
 
-  <div class="reglage">
-    <label for="r">Dag sedan vattning</label>
-    <input id="r" type="range" min="0" max="7" step="1" value="0">
-    <span id="rv">Dag 0</span>
-  </div>
+                <!-- Här skapar JavaScript växtens blad och stjälkar -->
+                <g id="plant" transform="translate(120,128)"></g>
+
+                <!-- Polygon skapar blomkrukans form -->
+                <polygon
+                    points="70,130 170,130 162,232 78,232"
+                    fill="#2C2C2A"
+                />
+
+                <!-- Rect skapar blomkrukans övre kant -->
+                <rect
+                    x="66"
+                    y="124"
+                    width="108"
+                    height="10"
+                    rx="3"
+                    fill="#1F1F1D"
+                />
+
+                <!-- ClipPath begränsar var fukten får synas -->
+                <clipPath id="jc">
+                    <polygon points="77,140 163,140 156,224 84,224"/>
+                </clipPath>
+
+                <!-- Polygon skapar jorden i krukan -->
+                <polygon
+                    id="jord"
+                    points="77,140 163,140 156,224 84,224"
+                    fill="#8B6A42"
+                />
+
+                <!-- Rect visar jordfuktigheten med blå färg -->
+                <g clip-path="url(#jc)">
+                    <rect
+                        id="fukt"
+                        x="70"
+                        y="180"
+                        width="100"
+                        height="60"
+                        fill="#378ADD"
+                        opacity="0.35"
+                    />
+                </g>
+
+                <!-- Visar jordfuktigheten i procent -->
+                <text
+                    id="proc"
+                    x="120"
+                    y="190"
+                    text-anchor="middle"
+                    fill="#ffffff"
+                    font-size="20"
+                    font-weight="500"
+                >85 %</text>
+
+            </svg>
+
+            <!-- Information om när växten behöver vatten -->
+            <div>
+                <div class="ruta">
+                    <div class="ruta-rubrik">
+                        Dagar kvar till vattning
+                    </div>
+
+                    <div id="kvar">7</div>
+                    <div id="kvartxt"></div>
+                </div>
+
+                <!-- Visar växtens aktuella status -->
+                <div id="status">
+                    <span id="prick"></span>
+                    <span id="statustext"></span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Knapp som visar eller döljer historiken -->
+        <button id="visa">Visa historik ▼</button>
+
+        <!-- Området där historikdiagrammet visas -->
+        <div id="glid">
+            <div class="linje">
+
+                <div class="topp">
+                    <span style="font-size:15px;font-weight:500">
+                        Sedan senaste vattning
+                    </span>
+
+                    <span class="liten">7 dagar</span>
+                </div>
+
+                <!-- Förklarar diagrammets färger -->
+                <div class="forklaring">
+
+                    <span>
+                        <span style="width:14px;height:2px;background:#2a78d6"></span>
+                        Jordfukt
+                    </span>
+
+                    <span>
+                        <span style="width:14px;border-top:2px dashed #d03b3b"></span>
+                        Dags att vattna (30 %)
+                    </span>
+
+                    <span>
+                        <span style="width:8px;height:8px;border-radius:50%;background:#eb6834"></span>
+                        Idag
+                    </span>
+
+                </div>
+
+                <!-- Canvas är ritytan där Chart.js skapar diagrammet -->
+                <div style="position:relative;height:250px">
+                    <canvas id="hist"></canvas>
+                </div>
+
+                <p>
+                    2 dl vatten räcker i ungefär 6 dagar.
+                    Jorden torkar cirka 9 % per dag.
+                </p>
+
+                <!-- Reglage som låter användaren välja dag -->
+                <label for="dag">Dag sedan vattning</label>
+
+                <input
+                    type="range"
+                    id="dag"
+                    min="0"
+                    max="7"
+                    value="0"
+                >
+
+                <span id="dagtext">Dag 0</span>
+
+            </div>
+        </div>
+
+    </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<!-- JAVASCRIPT BÖRJAR HÄR -->
 <script>
-// Påhittade värden tills sensorn är kopplad
-const vals = [85, 76, 67, 58, 49, 40, 31, 22];
-const labs = ['Vattnad', 'Dag 1', 'Dag 2', 'Dag 3', 'Dag 4', 'Dag 5', 'Dag 6', 'Dag 7'];
-const vattnaDag = vals.findIndex(v => v < 30);
 
-// Blandar två färger. t = 0 ger färg a, t = 1 ger färg b
-function mix(a, b, t) {
-  const p = x => [1, 3, 5].map(i => parseInt(x.substr(i, 2), 16));
-  const A = p(a), B = p(b);
-  return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',') + ')';
-}
+    // Hämtar HTML-element som JavaScript ska ändra
+    const plant = document.getElementById("plant");
+    const jord = document.getElementById("jord");
+    const fukt = document.getElementById("fukt");
+    const proc = document.getElementById("proc");
 
-// Ritar garderobsblomman. t = hur fuktig jorden är (0 till 1)
-const stems = [{a:-38,L:62},{a:-18,L:84},{a:-4,L:104},{a:10,L:92},{a:26,L:76},{a:42,L:58}];
-const LEAF = 'M0 0 Q9 -5.5 18 0 Q9 5.5 0 0';
-function drawPlant(t) {
-  const leafCol = mix('#B08A3A', '#2F4F2A', Math.min(1, t * 1.5));
-  const shine   = mix('#C9A85A', '#4E7445', Math.min(1, t * 1.5));
-  const stemCol = mix('#8A7A3A', '#3F5E30', Math.min(1, t * 1.5));
-  const la = -25 + 70 * t;
-  let h = '';
-  stems.forEach((s, k) => {
-    const sg = s.a === 0 ? 1 : Math.sign(s.a);
-    const ang = s.a + sg * (1 - t) * 38;
-    h += '<g transform="rotate(' + ang + ')">';
-    h += '<line x1="0" y1="0" x2="0" y2="' + (-s.L) + '" stroke="' + stemCol + '" stroke-width="3" stroke-linecap="round"/>';
-    for (let y = 16; y < s.L - 4; y += 11) {
-      const f = (k + y) % 2 ? leafCol : shine;
-      h += '<path d="' + LEAF + '" fill="' + f + '" transform="translate(1,' + (-y) + ') rotate(' + (-la) + ')"/>';
-      h += '<path d="' + LEAF + '" fill="' + f + '" transform="translate(-1,' + (-y) + ') scale(-1,1) rotate(' + (-la) + ')"/>';
+    const kvar = document.getElementById("kvar");
+    const kvartxt = document.getElementById("kvartxt");
+
+    const statusText = document.getElementById("statustext");
+    const prick = document.getElementById("prick");
+
+    const reglage = document.getElementById("dag");
+    const dagtext = document.getElementById("dagtext");
+
+    const knapp = document.getElementById("visa");
+    const glid = document.getElementById("glid");
+
+
+    // Jordfuktigheten under åtta dagar
+    const vals = [85, 76, 67, 58, 49, 40, 31, 22];
+
+    // Namn på dagarna i diagrammet
+    const labs = [
+        "Vattnad",
+        "Dag 1",
+        "Dag 2",
+        "Dag 3",
+        "Dag 4",
+        "Dag 5",
+        "Dag 6",
+        "Dag 7"
+    ];
+
+
+    // Blandar två färger beroende på ett värde mellan 0 och 1
+    function mix(a, b, t) {
+
+        t = Math.max(0, Math.min(1, t));
+
+        const c1 = a.match(/\w\w/g).map(x => parseInt(x, 16));
+        const c2 = b.match(/\w\w/g).map(x => parseInt(x, 16));
+
+        const c = c1.map((v, i) =>
+            Math.round(v + (c2[i] - v) * t)
+        );
+
+        return "#" + c.map(x =>
+            x.toString(16).padStart(2, "0")
+        ).join("");
     }
-    h += '<path d="' + LEAF + '" fill="' + leafCol + '" transform="translate(0,' + (-s.L + 2) + ') rotate(-90)"/>';
-    h += '</g>';
-  });
-  document.getElementById('plant').innerHTML = h;
-}
 
-// Diagrammet
-const ch = new Chart(document.getElementById('hist'), {
-  type: 'line',
-  data: {
-    labels: labs,
-    datasets: [
-      { data: vals, borderColor: '#2a78d6', backgroundColor: 'rgba(42,120,214,.1)', fill: true,
-        borderWidth: 2, tension: 0, pointRadius: 3, pointBackgroundColor: '#2a78d6',
-        pointBorderColor: '#ffffff', pointBorderWidth: 2 },
-      { data: labs.map(() => 30), borderColor: '#d03b3b', borderDash: [6, 4],
-        borderWidth: 1.5, pointRadius: 0, fill: false }
-    ]
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      y: { min: 0, max: 100, ticks: { color: '#898781', callback: v => v + ' %' }, grid: { color: '#e1e0d9' } },
-      x: { ticks: { color: '#898781' }, grid: { display: false } }
+
+    // Skapar växtens blad och stjälkar med SVG
+    function drawPlant(v) {
+
+        // Rensar den tidigare växten
+        plant.innerHTML = "";
+
+        // Bestämmer hur frisk växten ska se ut
+        const health = Math.max(0, Math.min(1, v / 85));
+
+        // Bladens färg ändras beroende på jordfuktigheten
+        const color = mix("#9B8B45", "#39804A", health);
+
+        // Skapar flera stjälkar
+        for (let i = -2; i <= 2; i++) {
+
+            const x = i * 13;
+            const height = 65 + (2 - Math.abs(i)) * 14;
+
+            // Skapar en SVG-stjälk
+            const stem = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "path"
+            );
+
+            stem.setAttribute(
+                "d",
+                `M ${x} 0 Q ${x + i * 3} -${height / 2} ${x + i * 5} -${height}`
+            );
+
+            stem.setAttribute("fill", "none");
+            stem.setAttribute("stroke", "#467447");
+            stem.setAttribute("stroke-width", "3");
+
+            plant.appendChild(stem);
+
+            // Skapar blad längs stjälken
+            for (let j = 0; j < 3; j++) {
+
+                const leaf = document.createElementNS(
+                    "http://www.w3.org/2000/svg",
+                    "ellipse"
+                );
+
+                const side = j % 2 === 0 ? -1 : 1;
+
+                leaf.setAttribute("cx", x + side * 12);
+                leaf.setAttribute("cy", -20 - j * 20);
+                leaf.setAttribute("rx", 9 * health + 3);
+                leaf.setAttribute("ry", 17 * health + 4);
+
+                leaf.setAttribute("fill", color);
+
+                leaf.setAttribute(
+                    "transform",
+                    `rotate(${side * 35} ${x + side * 12} ${-20 - j * 20})`
+                );
+
+                plant.appendChild(leaf);
+            }
+        }
     }
-  }
-});
 
-// Uppdaterar allt när man drar i reglaget
-const r = document.getElementById('r');
-function upd() {
-  const d = +r.value, v = vals[d], t = v / 100;
-  drawPlant(t);
-  document.getElementById('jord').setAttribute('fill', mix('#D8BC8A', '#4A2F17', t));
-  document.getElementById('fukt').setAttribute('y', 224 - 84 * t);
-  document.getElementById('proc').textContent = v + ' %';
-  document.getElementById('rv').textContent = 'Dag ' + d;
 
-  const kvar = Math.max(0, vattnaDag - d);
-  const kv = document.getElementById('kvar');
-  kv.textContent = kvar === 0 ? 'Idag' : kvar;
-  kv.style.color = kvar === 0 ? '#c0392b' : (kvar <= 2 ? '#b9770e' : '#2c2c2a');
-  document.getElementById('kvartxt').textContent =
-    kvar === 0 ? 'Ge 2 dl vatten nu' : (kvar === 1 ? 'Vattna i morgon' : 'Vattna om ' + kvar + ' dagar');
+    // Skapar historikdiagrammet med Chart.js
+    const ch = new Chart(
+        document.getElementById("hist"),
+        {
+            type: "line",
 
-  let text, farg;
-  if (v < 30)      { text = 'Dags att vattna';       farg = '#a32d22'; }
-  else if (v < 60) { text = 'Snart dags att vattna'; farg = '#8a5a0b'; }
-  else             { text = 'Lagom fuktigt';         farg = '#3b6d11'; }
-  document.getElementById('statustext').textContent = text;
-  document.getElementById('status').style.color = farg;
-  document.getElementById('prick').style.background = farg;
+            data: {
+                labels: labs,
 
-  const ds = ch.data.datasets[0];
-  ds.pointRadius = vals.map((_, i) => i === d ? 7 : 3);
-  ds.pointBackgroundColor = vals.map((_, i) => i === d ? '#eb6834' : '#2a78d6');
-  ch.update('none');
-}
-r.addEventListener('input', upd);
-upd();
+                datasets: [
 
-// knappen som visar och döljer diagrammet
-const knapp = document.getElementById('visa');
-knapp.addEventListener('click', function () {
-  const glid = document.getElementById('glid');
-  glid.classList.toggle('oppen');
-  if (glid.classList.contains('oppen')) {
-    knapp.textContent = 'Dölj historik ▲';
-  } else {
-    knapp.textContent = 'Visa historik ▼';
-  }
-});
+                    // Blå linje visar jordfuktigheten
+                    {
+                        label: "Jordfukt",
+                        data: vals,
+                        borderColor: "#2a78d6",
+                        backgroundColor: "rgba(42,120,214,0.1)",
+                        tension: 0.3,
+                        fill: true
+                    },
+
+                    // Röd streckad linje visar gränsen för vattning
+                    {
+                        label: "Dags att vattna",
+                        data: labs.map(() => 30),
+                        borderColor: "#d03b3b",
+                        borderDash: [6, 4],
+                        pointRadius: 0
+                    }
+
+                ]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: "Jordfukt (%)"
+                        }
+                    }
+                }
+            }
+        }
+    );
+
+
+    // Uppdaterar webbsidan när användaren ändrar dag
+    function upd() {
+
+        // Hämtar vald dag från reglaget
+        const dag = Number(reglage.value);
+
+        // Hämtar jordfuktigheten för den dagen
+        const v = vals[dag];
+
+        // Uppdaterar procenttalet i krukan
+        proc.textContent = v + " %";
+
+        // Uppdaterar texten under reglaget
+        dagtext.textContent = "Dag " + dag;
+
+        // Ändrar jordens färg
+        jord.setAttribute(
+            "fill",
+            mix("#B59A70", "#60482D", v / 100)
+        );
+
+        // Ändrar storleken på det blå fuktområdet
+        const height = v * 0.9;
+
+        fukt.setAttribute("height", height);
+        fukt.setAttribute("y", 224 - height);
+
+        // Uppdaterar växtens utseende
+        drawPlant(v);
+
+        // Beräknar antal dagar kvar till vattning
+        const dagarKvar = Math.max(0, 7 - dag);
+
+        kvar.textContent = dagarKvar;
+
+        // Visar olika status beroende på jordfuktigheten
+        if (v > 50) {
+
+            statusText.textContent = "Växten mår bra";
+            prick.style.background = "green";
+
+            kvartxt.textContent = "Jorden har gott om fukt.";
+
+        } else if (v > 30) {
+
+            statusText.textContent = "Snart dags att vattna";
+            prick.style.background = "orange";
+
+            kvartxt.textContent = "Jorden börjar bli torr.";
+
+        } else {
+
+            statusText.textContent = "Dags att vattna";
+            prick.style.background = "red";
+
+            kvartxt.textContent = "Växten behöver vatten.";
+
+        }
+
+        // Markerar vald dag i diagrammet
+        ch.data.datasets[0].pointRadius =
+            vals.map((_, i) => i === dag ? 7 : 3);
+
+        ch.update();
+    }
+
+
+    // Kör upd() varje gång användaren flyttar reglaget
+    reglage.addEventListener("input", upd);
+
+
+    // Visar eller döljer diagrammet när knappen klickas
+    knapp.addEventListener("click", function () {
+
+        glid.classList.toggle("oppen");
+
+        if (glid.classList.contains("oppen")) {
+            knapp.textContent = "Dölj historik ▲";
+        } else {
+            knapp.textContent = "Visa historik ▼";
+        }
+
+    });
+
+
+    // Kör funktionen direkt när webbsidan laddas
+    upd();
+
 </script>
+<!-- JAVASCRIPT SLUTAR HÄR -->
+
 </body>
 </html>
