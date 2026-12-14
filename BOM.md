@@ -16,7 +16,7 @@ Garderobsblomma
 ## Diverse material
 Kablar:
 
-| Färg | Funktion | Förklaring |
+| Färg | Förklaring |
 |---|---|---|
 | 🔴 Röd | Ger sensorn ström, vanligtvis 3,3 V eller 5 V. |
 | ⚫ Svart | Jord, fungerar som strömmens returväg. |
