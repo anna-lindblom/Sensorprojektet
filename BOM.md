@@ -1,6 +1,9 @@
 # Allt material som vi använde för projektet
 
 ## Sensor
+**Capacitive Soil Moisture Sensor v2.0.** Den sticks ner i jorden och mäter fukten.
+
+<img width="400" alt="Jordfuktsensorn vi använder" src="https://github.com/user-attachments/assets/207cf1c1-8814-446f-b506-69e5b9421487" />
 
 ## Mikroprocessor
 __ESP32__
@@ -9,4 +12,10 @@ __ESP32__
 Garderobsblomma
 
 ## Diverse material
-Kablar
+Kablar:
+
+| Färg | Funktion | Förklaring |
+|---|---|---|
+| 🔴 Röd | VCC (+) | Ger sensorn ström, vanligtvis 3,3 V eller 5 V. |
+| ⚫ Svart | GND (-) | Jord, fungerar som strömmens returväg. |
+| 🟡 Gul | Signal | Skickar information från sensorn till mikroprocessorn. |
