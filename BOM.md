@@ -20,6 +20,6 @@ Kablar:
 | ⚫ Svart | GND (-) | Jord, fungerar som strömmens returväg. |
 | 🟡 Gul | Signal | Skickar information från sensorn till mikroprocessorn. |
 
-Mikro USB: https://www.clasohlson.com/se/p/39-2044
+[Mikro USB](https://www.clasohlson.com/se/p/39-2044)
 
-Strömadapter: https://www.clasohlson.com/se/Snabbladdare-USB-A,-18-W/p/39-5181
+[Strömadapter](https://www.clasohlson.com/se/Snabbladdare-USB-A,-18-W/p/39-5181)
