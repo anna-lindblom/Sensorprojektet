@@ -17,7 +17,7 @@ Garderobsblomma
 Kablar:
 
 | Färg | Förklaring |
-|---|---|---|
+|---|---|
 | 🔴 Röd | Ger sensorn ström, vanligtvis 3,3 V eller 5 V. |
 | ⚫ Svart | Jord, fungerar som strömmens returväg. |
 | 🟡 Gul | Skickar information från sensorn till mikroprocessorn. |
