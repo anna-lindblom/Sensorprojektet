@@ -251,7 +251,7 @@ delay(2500);   // mät var 2,5 sekund
 - När jorden känns helt torr byter vi `torr` till det värdet.
 - Räkna ut hur många procent jorden torkar per dag och byta ut gissningen 9 %.
 
-## 10 december 2026: Presentation
+## 10 december 2026
 
 Jobbade vidare med presentationen på fredag 11/12
 
@@ -262,3 +262,9 @@ Fördelade jobbet mellan gruppmedlemmar.
 Kollade hur det fungerar med Node-RED.
 
 Kollade vilka delar man behöver för en behållare för att skydda sensorn.
+
+## 11 december 2026 Presentation
+
+Presenterade vår chart.md
+
+Fick lite feedback
