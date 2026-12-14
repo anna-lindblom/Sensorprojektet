@@ -8,19 +8,21 @@
 ## Mikroprocessor
 __ESP32__
 
-[Mikroprocessor](dashboard/bilder/mikrop.jpeg)
+<img src="dashboard/bilder/mikrop.jpeg" width="300">
 
 ## Växt
 Garderobsblomma
 
+<img src="dashboard/bilder/aktakruk.jpeg" width="300">
+
 ## Diverse material
 Kablar:
 
-| Färg | Funktion | Förklaring |
-|---|---|---|
-| 🔴 Röd | VCC (+) | Ger sensorn ström, vanligtvis 3,3 V eller 5 V. |
-| ⚫ Svart | GND (-) | Jord, fungerar som strömmens returväg. |
-| 🟡 Gul | Signal | Skickar information från sensorn till mikroprocessorn. |
+| Färg | Förklaring |
+|---|---|
+| 🔴 Röd | Ger sensorn ström, vanligtvis 3,3 V eller 5 V. |
+| ⚫ Svart | Jord, fungerar som strömmens returväg. |
+| 🟡 Gul | Skickar information från sensorn till mikroprocessorn. |
 
 [Mikro USB](https://www.clasohlson.com/se/p/39-2044)
 
