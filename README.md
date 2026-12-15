@@ -141,6 +141,14 @@ Gå till `http://127.0.0.1:1880/dashboard`.
 
 ✅ Fukten går upp mot 100 %.
 
+### Koden vi har använt
+
+[Dashboard-kod](node-red/vaxtkollen-flode.json)
+
+[Vår websida kod](dashboard/live.html)
+
+[Kod för mikroprocessor - Arduino](esp32/vaxtkollen/vaxtkollen.ino)
+
 ### Om något går fel
 
 | Problem | Lösning |
