@@ -97,6 +97,8 @@ Sätt ESP32 i kopplingsdäcket och koppla sensorns tre sladdar.
 
 ✅ Du ser `Skickade: 45 %` var 5:e sekund.
 
+I vårt experiment har vi varje 10 minuter för att få ett rimligt resultat.
+
 ### 4. Kalibrera sensorn
 Sensorn ger **högt värde när det är torrt** och **lågt när det är blött**. Mät själv och skriv in dina värden:
 
