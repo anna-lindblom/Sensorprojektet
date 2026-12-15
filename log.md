@@ -276,3 +276,11 @@ Beställde in material
 Byggde vårt skydd för sensorn
 
 Jobbade med presentationen som är på torsdag
+
+## 15 december 2026
+
+Kopplade mikrokontrollen till sensorn
+
+Fick värden från sensorn över WiFi
+
+Fördelade områden av presentationen mellan gruppmedlemmar
