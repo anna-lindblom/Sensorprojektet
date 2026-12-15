@@ -76,7 +76,7 @@ Sätt ESP32 i kopplingsdäcket och koppla sensorns tre sladdar.
 | ⚫ Svart (GND) | GND |
 | 🔴 Röd (VCC) | VIN |
 
-![Kopplingen på däcket](dashboard/bilder/koppling.jpeg)
+<img src="dashboard/bilder/koppling.jpeg" width="300">
 
 ### 2. Förbered Arduino IDE
 1. **File → Preferences → Additional boards manager URLs:**
