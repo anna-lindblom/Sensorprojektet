@@ -173,7 +173,7 @@ Hela resan med skisser, tester och misstag finns i [loggboken](log.md).
 | 1. Känner | Blötare jord ger **lägre** värde: ~1250 → ~1040 | Analog signal |
 | 2. Räknar | ESP32 gör om värdet till 0–100 % | `analogRead`, kalibrering, `map()` |
 | 3. Skickar | Procenten skickas över wifi | MQTT: publish, broker, topic |
-| 4. Visar | Dashboarden uppdateras direkt | Node-RED: subscribe |
+| 4. Visar | Dashboarden på datorn uppdateras direkt | Node-RED: subscribe |
 
 <table>
 <tr>
