@@ -5,7 +5,7 @@
 
 <img width="400" alt="Jordfuktsensorn vi använder" src="https://github.com/user-attachments/assets/207cf1c1-8814-446f-b506-69e5b9421487" />
 
-## Mikroprocessor
+## Mikrokontroller
 __ESP32__
 
 <img src="dashboard/bilder/mikrop.jpeg" width="300">
