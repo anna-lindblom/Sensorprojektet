@@ -166,4 +166,23 @@ Hela resan med skisser, tester och misstag finns i [loggboken](log.md).
 
 ## Demonstration
 
-[ video, gif eller bilder från demon ]
+![Så fungerar Växtkollen](dashboard/bilder/sa-funkar-det.svg)
+
+| Steg | Vad händer | Begrepp |
+|---|---|---|
+| 1. Känner | Blötare jord ger **lägre** värde: ~1250 → ~1040 | Analog signal |
+| 2. Räknar | ESP32 gör om värdet till 0–100 % | `analogRead`, kalibrering, `map()` |
+| 3. Skickar | Procenten skickas över wifi | MQTT: publish, broker, topic |
+| 4. Visar | Dashboarden uppdateras direkt | Node-RED: subscribe |
+
+<table>
+<tr>
+<td align="center"><img src="dashboard/bilder/dag7.png" width="220"><br><b>Torr</b></td>
+<td align="center">➜<br>💧 Vi vattnar</td>
+<td align="center"><img src="dashboard/bilder/dag0.png" width="220"><br><b>Blöt</b></td>
+</tr>
+</table>
+
+- **Feedback:** man ser direkt att vattnet hjälper.
+- **Låg kognitiv belastning:** färg och växt visar läget utan text.
+- **Linjediagram (Lab 3):** visar hur fukten ändras över tid.
